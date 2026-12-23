@@ -268,15 +268,15 @@
 
   .header-card {
     border: 2px solid #0b62a4;
-    padding: 8px 12px;
+    padding: 6px 10px;
     background: #eef6fc;
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin-bottom: 6px;
+    margin-bottom: 4px;
   }
   .editable-hospital-name {
-    font-size: 15px;
+    font-size: 14px;
     font-weight: 800;
     color: #0b62a4;
     outline: none;
@@ -285,27 +285,27 @@
     border-radius: 4px;
     text-transform: uppercase;
   }
-  .sub-header-title { font-size: 11px; font-weight: 700; color: #334155; margin-top: 3px; }
-  .header-info-right { text-align: right; font-size: 10px; font-weight: 700; color: #1e293b; line-height: 1.4; }
+  .sub-header-title { font-size: 10px; font-weight: 700; color: #334155; margin-top: 2px; }
+  .header-info-right { text-align: right; font-size: 9.5px; font-weight: 700; color: #1e293b; line-height: 1.35; }
 
   table.roster-grid {
     width: 100%;
     border-collapse: collapse;
     text-align: center;
-    font-size: 8px;
-    margin-bottom: 4px;
+    font-size: 7.5px;
+    margin-bottom: 3px;
     table-layout: fixed;
   }
   table.roster-grid th, table.roster-grid td {
     border: 1px solid #7ea8c9;
     padding: 0;
-    height: 20px;
+    height: 17px;
     vertical-align: middle;
   }
   table.roster-grid th { background: #d8e8f5; color: #0b62a4; font-weight: 700; }
   th.sun-header { background: #d92525 !important; color: #ffffff !important; }
 
-  .dept-banner { color: #ffffff; font-weight: 800; font-size: 10px; text-align: left; padding: 4px 8px !important; }
+  .dept-banner { color: #ffffff; font-weight: 800; font-size: 9.5px; text-align: left; padding: 3px 8px !important; }
   .opd-banner { background: #166534; }
   .ipd-banner { background: #0b62a4; }
 
@@ -317,33 +317,48 @@
     background: transparent;
     text-align: center; 
     font-weight: 700; 
-    font-size: 8px; 
+    font-size: 7.5px; 
     cursor: text; 
     text-transform: uppercase;
   }
   .duty-cell-input:focus { background: #ffffff !important; box-shadow: inset 0 0 0 1.5px #0284c7; }
 
-  .staff-name-col { text-align: left; padding-left: 6px !important; }
-  .staff-name-input { width: 100%; border: none; outline: none; background: transparent; font-weight: 700; font-size: 8.5px; cursor: text; }
+  .staff-name-col { text-align: left; padding-left: 5px !important; }
+  .staff-name-input { width: 100%; border: none; outline: none; background: transparent; font-weight: 700; font-size: 8px; cursor: text; }
 
   .color-single-white { background-color: #ffffff !important; color: #1e293b !important; }
   .color-off { background-color: #fff2a8 !important; color: #854d0e !important; font-weight: 800; }
   .color-double { background-color: #bbf2f6 !important; color: #0e7490 !important; font-weight: 800; }
   .color-gh { background-color: #c3e6cb !important; color: #166534 !important; font-weight: 800; }
+  .color-leave { background-color: #fff2a8 !important; color: #854d0e !important; font-weight: 800; }
 
   .tot-duty-cell { background: #dcfce7; font-weight: 800; color: #166534; }
+  .tot-gh-cell { background: #bbf7d0; font-weight: 800; color: #166534; }
+  .tot-l-cell { background: #fff2a8; font-weight: 800; color: #854d0e; }
   .tot-off-cell { background: #fef9c3; font-weight: 800; color: #854d0e; }
-  .tot-days-cell { background: #f1f5f9; font-weight: 700; }
+  .tot-hl-cell { background: #ffedd5; font-weight: 800; color: #9a3412; }
+  .tot-work-cell { background: #e0f2fe; font-weight: 800; color: #0369a1; }
+
+  .total-edit-input {
+    width: 100%; height: 100%; border: none; outline: none;
+    background: transparent; text-align: center; font-weight: 800;
+    font-size: 7.5px; cursor: text; color: inherit;
+  }
+  .total-edit-input:focus { background: #ffffff !important; box-shadow: inset 0 0 0 1.5px #0284c7; color: #0f172a; }
 
   .footer-legend-box {
-    margin-top: 5px; border: 1px solid #7ea8c9; padding: 5px 10px;
-    display: flex; justify-content: space-between; background: #f8fafc; font-size: 8.5px;
+    margin-top: 4px; border: 1px solid #7ea8c9; padding: 5px 8px;
+    display: flex; justify-content: space-between; align-items: flex-end; background: #f8fafc; font-size: 8px;
+    break-inside: avoid; page-break-inside: avoid;
   }
-  .timing-pill { display: inline-block; background: #f1f5f9; padding: 2px 6px; border-radius: 4px; margin: 1px 2px; border: 1px solid #cbd5e1; }
-  .legend-tag { display: inline-block; padding: 2px 6px; margin-right: 4px; border-radius: 3px; font-weight: 700; }
+  .timing-pill { display: inline-block; background: #f1f5f9; padding: 1.5px 5px; border-radius: 4px; margin: 1px 2px; border: 1px solid #cbd5e1; }
+  .legend-tag { display: inline-block; padding: 1.5px 5px; margin-right: 3px; border-radius: 3px; font-weight: 700; }
   .auth-signatures { display: flex; justify-content: space-around; width: 38%; text-align: center; font-weight: 700; }
 
-  .note-container { margin-top: 4px; border: 1.5px solid #d92525; padding: 4px 8px; background: #fff8f8; font-size: 8px; line-height: 1.3; }
+  .note-container {
+    margin-top: 4px; border: 1.5px solid #d92525; padding: 5px 8px; background: #fff8f8;
+    font-size: 8.5px; line-height: 1.35; color: #1e293b; break-inside: avoid; page-break-inside: avoid;
+  }
   .note-container b { color: #b91c1c; }
 
   .pw-table { width: 100%; border-collapse: collapse; margin-top: 14px; font-size: 13px; text-align: left; }
@@ -354,8 +369,10 @@
   @media print {
     .control-panel, #statusToast, .modal-overlay, .hospital-bar, #rosterLockedNotice { display: none !important; }
     body { padding: 0; background: #ffffff; }
-    .roster-sheet { border: none; box-shadow: none; padding: 0; width: 100%; display: block !important; }
-    @page { size: A4 landscape; margin: 4mm; }
+    .roster-sheet { border: none; box-shadow: none; padding: 0; width: 100%; display: block !important; overflow: visible !important; }
+    table.roster-grid th, table.roster-grid td { height: 15px; font-size: 7px; }
+    .footer-legend-box, .note-container { break-inside: avoid; page-break-inside: avoid; }
+    @page { size: A4 landscape; margin: 3.5mm; }
   }
 </style>
 </head>
@@ -389,7 +406,7 @@
         style="width: 100%; padding: 10px 42px 10px 12px; border: 1.5px solid #0284c7; border-radius: 6px; font-size: 14px; outline: none; font-weight: 700;">
       <button type="button" id="secModalEyeBtn" onclick="togglePasswordVisibility()" 
         style="position: absolute; right: 6px; top: 50%; transform: translateY(-50%); background: transparent; border: none; font-size: 16px; cursor: pointer; padding: 4px 6px; color: #64748b;" title="Show/Hide">
-        👁️
+        👁
       </button>
     </div>
 
@@ -450,13 +467,9 @@
       <button class="btn-print" onclick="window.print()">🖨️ Print Sheet</button>
       <button class="btn-whatsapp" onclick="safeExecute(shareToWhatsApp)">📲 WhatsApp Share</button>
       <button class="btn-excel" onclick="safeExecute(exportDutyRosterToExcel)">📊 Export to Excel (.xlsx)</button>
-      
-      <!-- 💾 SAVE DATA BUTTON ALWAYS VISIBLE -->
       <button class="btn-save" onclick="safeExecute(manualSave)">💾 Save Data</button>
-
       <button class="btn-admin" id="btnAdminToggle" onclick="triggerLoginOrUnlock()">🔐 Unlock Roster</button>
       <button class="btn-super-admin super-admin-only" onclick="openPasswordVault()">🛡 Admin Master Vault</button>
-
       <button class="btn-backup admin-only-elem" onclick="safeExecute(downloadJsonBackup)">💾 Backup (.json)</button>
       <button class="btn-reset admin-only-elem" onclick="safeExecute(resetCurrentHospitalRoster)">🔄 Reset Hospital</button>
     </div>
@@ -535,7 +548,7 @@
       <div class="sub-header-title">MONTHLY DUTY ROSTER - OPD &amp; IPD REGISTRATION DEPARTMENTS</div>
     </div>
     <div class="header-info-right">
-      <span id="monthYearBadge" style="color:#0b62a4; font-size:11px;">MONTH: SEPTEMBER 2026</span><br>
+      <span id="monthYearBadge" style="color:#0b62a4; font-size:10.5px;">MONTH: SEPTEMBER 2026</span><br>
       Total Days: <span id="daysCountBadge">30</span> &nbsp;|&nbsp; Coverage: 24x7 (3 Shifts)
     </div>
   </div>
@@ -546,7 +559,7 @@
   </table>
 
   <div class="footer-legend-box">
-    <div style="line-height: 1.7; max-width: 60%;">
+    <div style="line-height: 1.65; max-width: 60%;">
       <b>SHIFT TIMINGS:</b><br>
       <b>IPD Timings:</b> 
       <span class="timing-pill">Morning: 06:00 AM - 02:00 PM</span>
@@ -557,6 +570,8 @@
       <span class="legend-tag color-off">OFF = Yellow</span>
       <span class="legend-tag color-double">Double = Sky Blue</span>
       <span class="legend-tag color-gh">GH = Green</span>
+      <span class="legend-tag color-leave">L = Yellow</span>
+      <span class="legend-tag" style="background:#ffedd5; color:#9a3412;">H.L = Half Leave</span>
     </div>
 
     <div class="auth-signatures">
@@ -567,15 +582,13 @@
   </div>
 
   <div class="note-container">
-    <b>महत्वपूर्ण निर्देश / IMPORTANT NOTE:</b><br>
-    सभी कर्मचारी अपनी निर्धारित शिफ्ट के अनुसार समय पर उपस्थित होना सुनिश्चित करें। ड्यूटी में बिना पूर्व सूचना के कोई भी ड्यूटी बदलना प्रतिबंधित है।
+    <b>NOTE / सूचना:</b> नोट: सभी कर्मचारी अपनी निर्धारित शिफ्ट पर समय से उपस्थित हों और बिना पूर्व सूचना व अनुमति के ड्यूटी न बदलें; किसी भी फेरबदल या छुट्टी के लिए इंचार्ज को पहले सूचित करें।
+
+All staff must report on time for their assigned shifts and must not swap duties without prior notice and approval; inform the incharge in advance for any change or leave.
   </div>
 </div>
 
 <script>
-// ==============================================================
-// 1. SECURE HASH & ANTI-DEBUGGER PROTECTION
-// ==============================================================
 const SECRET_PEPPER = "Rinku_SuperAdmin_Salt_#992026!X";
 
 async function computeSaltedHash(text) {
@@ -607,7 +620,6 @@ function decryptToken(hexStr, key) {
   }
 }
 
-// Anti-Inspect F12
 document.addEventListener('contextmenu', event => event.preventDefault());
 document.onkeydown = function(e) {
   if (e.keyCode === 123) return false;
@@ -615,9 +627,6 @@ document.onkeydown = function(e) {
   if (e.ctrlKey && (e.keyCode === 85 || e.keyCode === 83)) return false;
 };
 
-// ==============================================================
-// 2. FIREBASE & MULTI-HOSPITAL SYSTEM
-// ==============================================================
 const FIREBASE_DB_URL = "https://tibbia-hospital-roster-default-rtdb.firebaseio.com/";
 
 let firebaseDb = null;
@@ -628,8 +637,7 @@ try {
   console.warn("Firebase Init fallback:", e);
 }
 
-const STORAGE_KEY = "hospital_multicenter_roster_clean_v38";
-
+const STORAGE_KEY = "hospital_multicenter_roster_clean_v41";
 const MONTH_NAMES = ["JANUARY", "FEBRUARY", "MARCH", "APRIL", "MAY", "JUNE", "JULY", "AUGUST", "SEPTEMBER", "OCTOBER", "NOVEMBER", "DECEMBER"];
 const DAYS_OF_WEEK = ["SUN", "MON", "TUE", "WED", "THU", "FRI", "SAT"];
 
@@ -637,7 +645,7 @@ const now = new Date();
 let currentYear = now.getFullYear();
 let currentMonth = now.getMonth();
 let hasUnsavedChanges = false;
-let isLocalEditing = false; // Block incoming cloud sync while typing
+let isLocalEditing = false;
 
 let isUnlocked = false;
 let isSuperAdmin = false;
@@ -648,11 +656,7 @@ function createBlankHospitalRoster(title, customHash, encVault) {
     hospitalTitle: title || "NEW HOSPITAL / CENTER",
     adminHash: customHash,
     encVaultToken: encVault,
-    signatures: {
-      preparedBy: "",
-      verifiedBy: "",
-      incharge: ""
-    },
+    signatures: { preparedBy: "", verifiedBy: "", incharge: "" },
     monthlyDuties: {}
   };
 }
@@ -660,35 +664,35 @@ function createBlankHospitalRoster(title, customHash, encVault) {
 const BASE_DEFAULT_HOSPITALS = {
   "tibbia_karol_bagh": {
     hospitalTitle: "AYURVEDIC & UNANI TIBBIA COLLEGE & HOSPITAL, KAROL BAGH, NEW DELHI - 110005",
-    adminHash: "ea7357ffa1ca26bbd351aeefd3e79cbc7c48b7cc223c35ed50ab28fe4984e3e9", // OPD@IPD45
+    adminHash: "ea7357ffa1ca26bbd351aeefd3e79cbc7c48b7cc223c35ed50ab28fe4984e3e9",
     encVaultToken: encryptToken("OPD@IPD45", "Rinku_OPD_8383"),
     signatures: { preparedBy: "RINKU", verifiedBy: "SUSHIL", incharge: "CHANDRA BHAN SIR" },
     monthlyDuties: {}
   },
   "deepchand_bandhan": {
     hospitalTitle: "DEEPCHAND BANDHAN HOSPITAL ASHOK DELHI",
-    adminHash: "d43236e76cf01844b2f65a12eb760773d32ef4f1a233b2a26569ec264ecfb25a", // Dcbh
+    adminHash: "d43236e76cf01844b2f65a12eb760773d32ef4f1a233b2a26569ec264ecfb25a",
     encVaultToken: encryptToken("Dcbh", "Rinku_OPD_8383"),
     signatures: { preparedBy: "", verifiedBy: "", incharge: "" },
     monthlyDuties: {}
   },
   "nc_joshi": {
     hospitalTitle: "NC JOSHI HOSPITAL DELHI",
-    adminHash: "3f510808b07e77b63f6a27e7d177bf273c357d603a11f2a1b91811e5f8f36c5b", // Rahul@1988
+    adminHash: "3f510808b07e77b63f6a27e7d177bf273c357d603a11f2a1b91811e5f8f36c5b",
     encVaultToken: encryptToken("Rahul@1988", "Rinku_OPD_8383"),
     signatures: { preparedBy: "", verifiedBy: "", incharge: "" },
     monthlyDuties: {}
   },
   "bhagwan_mahaveer": {
     hospitalTitle: "BHAGWAN MAHAVEER HOSPITAL DELHI",
-    adminHash: "228cb611b8b801f4c7f1a3f6521bc3b398df00412401f8f906f3e18a93901b00", // Bmh
+    adminHash: "228cb611b8b801f4c7f1a3f6521bc3b398df00412401f8f906f3e18a93901b00",
     encVaultToken: encryptToken("Bmh", "Rinku_OPD_8383"),
     signatures: { preparedBy: "", verifiedBy: "", incharge: "" },
     monthlyDuties: {}
   },
   "ambedkar_hospital": {
     hospitalTitle: "AMBEDKAR HOSPITAL DAKSHIN PURI DELHI",
-    adminHash: "75395a126d40523bc784f4df331002aa996078347a46f2aa453e02029bfb6a93", // Ahdp
+    adminHash: "75395a126d40523bc784f4df331002aa996078347a46f2aa453e02029bfb6a93",
     encVaultToken: encryptToken("Ahdp", "Rinku_OPD_8383"),
     signatures: { preparedBy: "", verifiedBy: "", incharge: "" },
     monthlyDuties: {}
@@ -726,19 +730,24 @@ function ensureMonthData(year, month) {
       defaultOpd = [];
       defaultIpd = [];
     }
-    currentHospital.monthlyDuties[mKey] = { 
-      opdStaff: defaultOpd, 
-      ipdStaff: defaultIpd, 
-      opd: {}, 
-      ipd: {} 
+    currentHospital.monthlyDuties[mKey] = {
+      opdStaff: defaultOpd,
+      ipdStaff: defaultIpd,
+      opd: {},
+      ipd: {},
+      manualTotals: { opd: {}, ipd: {} }
     };
   }
-  
+
   const mData = currentHospital.monthlyDuties[mKey];
   if (!Array.isArray(mData.opdStaff)) mData.opdStaff = [];
   if (!Array.isArray(mData.ipdStaff)) mData.ipdStaff = [];
   if (!mData.opd) mData.opd = {};
   if (!mData.ipd) mData.ipd = {};
+  if (!mData.manualTotals) mData.manualTotals = { opd: {}, ipd: {} };
+  ['opd', 'ipd'].forEach(dept => {
+    if (!mData.manualTotals[dept]) mData.manualTotals[dept] = {};
+  });
 
   mData.opdStaff.forEach(empName => {
     if (!mData.opd[empName]) mData.opd[empName] = Array(31).fill("");
@@ -826,9 +835,6 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 });
 
-// ==============================================================
-// 3. AUTHENTICATION & WELCOME OWNER ANIMATION
-// ==============================================================
 async function getActiveMasterKey() {
   let masterKey = "Rinku_OPD_8383";
   if (multiHospitalMaster.masterPasswordToken) {
@@ -857,9 +863,7 @@ async function triggerLoginOrUnlock() {
   }
 
   const dropdown = document.getElementById("hospitalSelector");
-  if (dropdown && dropdown.value) {
-    multiHospitalMaster.activeHospitalId = dropdown.value;
-  }
+  if (dropdown && dropdown.value) multiHospitalMaster.activeHospitalId = dropdown.value;
 
   const curHosp = getActiveHospitalData();
   const enteredPin = await askSecurePassword("Hospital Gate Verification", `"${curHosp.hospitalTitle}" का पासवर्ड दर्ज करें:`);
@@ -907,20 +911,16 @@ function applySecurityUI() {
       document.body.classList.add("super-admin-mode");
       badge.className = "admin-badge admin-super";
       badge.innerHTML = "👑 Owner / Super Admin Active";
-      btn.className = "btn-admin-locked"; btn.innerHTML = "🔒 Lock Roster";
     } else {
       document.body.classList.remove("super-admin-mode");
       badge.className = "admin-badge admin-unlocked";
       badge.innerHTML = "🔓 Unlocked";
-      btn.className = "btn-admin-locked"; btn.innerHTML = "🔒 Lock Roster";
     }
+    btn.className = "btn-admin-locked"; btn.innerHTML = "🔒 Lock Roster";
 
     if (hName) hName.contentEditable = "true";
-    if (pInput) pInput.readOnly = false;
-    if (vInput) vInput.readOnly = false;
-    if (iInput) iInput.readOnly = false;
-
-    document.querySelectorAll(".duty-cell-input, .staff-name-input").forEach(i => i.readOnly = false);
+    [pInput, vInput, iInput].forEach(el => { if (el) el.readOnly = false; });
+    document.querySelectorAll(".duty-cell-input, .staff-name-input, .total-edit-input").forEach(i => i.readOnly = false);
   } else {
     printArea.style.display = "none";
     lockNotice.style.display = "block";
@@ -930,25 +930,15 @@ function applySecurityUI() {
     btn.className = "btn-admin"; btn.innerHTML = "🔐 Unlock Roster";
 
     if (hName) hName.contentEditable = "false";
-    if (pInput) pInput.readOnly = true;
-    if (vInput) vInput.readOnly = true;
-    if (iInput) iInput.readOnly = true;
-
-    document.querySelectorAll(".duty-cell-input, .staff-name-input").forEach(i => i.readOnly = true);
+    [pInput, vInput, iInput].forEach(el => { if (el) el.readOnly = true; });
+    document.querySelectorAll(".duty-cell-input, .staff-name-input, .total-edit-input").forEach(i => i.readOnly = true);
   }
 }
 
 async function switchHospitalWithAuth(targetHId) {
-  if (hasUnsavedChanges && isUnlocked) {
-    if (confirm("बदलाव सेव करना चाहते हैं?")) saveDatabase(false);
-  }
-
+  if (hasUnsavedChanges && isUnlocked && confirm("बदलाव सेव करना चाहते हैं?")) saveDatabase(false);
   multiHospitalMaster.activeHospitalId = targetHId;
-
-  if (isSuperAdmin) {
-    refreshHospitalUI();
-    return;
-  }
+  if (isSuperAdmin) { refreshHospitalUI(); return; }
 
   isUnlocked = false;
   applySecurityUI();
@@ -964,30 +954,16 @@ async function switchHospitalWithAuth(targetHId) {
 
   if (cleanPin === masterKey || inputHash === masterHash) {
     isSuperAdmin = true; isUnlocked = true; sessionSuperAdminKey = masterKey;
-    applySecurityUI();
-    refreshHospitalUI();
-    showOwnerWelcomeAnimation();
+    applySecurityUI(); refreshHospitalUI(); showOwnerWelcomeAnimation();
   } else if (targetHosp.adminHash && inputHash === targetHosp.adminHash) {
-    isUnlocked = true;
-    refreshHospitalUI();
-    showToast(`🏥 Unlocked: ${targetHosp.hospitalTitle}`);
+    isUnlocked = true; refreshHospitalUI(); showToast(`🏥 Unlocked: ${targetHosp.hospitalTitle}`);
   } else {
-    isUnlocked = false;
-    applySecurityUI();
-    populateHospitalDropdown();
-    alert("❌ गलत पासवर्ड!");
+    isUnlocked = false; applySecurityUI(); populateHospitalDropdown(); alert("❌ गलत पासवर्ड!");
   }
 }
 
-// ==============================================================
-// 4. ADMIN MASTER VAULT & PASSWORD MANAGEMENT
-// ==============================================================
 async function openPasswordVault() {
-  if (!isSuperAdmin) {
-    alert("⚠️ केवल एडमिन ही यह वॉल्ट देख सकते हैं!");
-    return;
-  }
-
+  if (!isSuperAdmin) { alert("⚠️ केवल एडमिन ही यह वॉल्ट देख सकते हैं!"); return; }
   const masterKey = await getActiveMasterKey();
   const tbody = document.getElementById("pwVaultTableBody");
   tbody.innerHTML = "";
@@ -995,47 +971,27 @@ async function openPasswordVault() {
 
   const trAdmin = document.createElement("tr");
   trAdmin.style.background = "#fef3c7";
-  trAdmin.innerHTML = `
-    <td>${idx++}</td>
-    <td style="font-weight:800; color:#b45309;">👑 Admin Master Password (Rinku_OPD_8383)</td>
-    <td><span class="pw-code">${masterKey}</span></td>
-    <td style="text-align: center;">
-      <button type="button" class="btn-admin" style="padding: 4px 8px; font-size: 11px; background: #d97706;" onclick="changeMasterAdminPassword()">✏️ Change</button>
-    </td>
-  `;
+  trAdmin.innerHTML = `<td>${idx++}</td><td style="font-weight:800; color:#b45309;">👑 Admin Master Password</td><td><span class="pw-code">${masterKey}</span></td><td style="text-align:center;"><button type="button" class="btn-admin" style="padding:4px 8px;font-size:11px;background:#d97706;" onclick="changeMasterAdminPassword()">✏️ Change</button></td>`;
   tbody.appendChild(trAdmin);
 
   Object.keys(multiHospitalMaster.hospitals).forEach(hId => {
     const hosp = multiHospitalMaster.hospitals[hId];
     const decPassword = hosp.encVaultToken ? decryptToken(hosp.encVaultToken, masterKey) : "********";
-
     const tr = document.createElement("tr");
-    tr.innerHTML = `
-      <td>${idx++}</td>
-      <td style="font-weight:700; color:#1e293b;">${hosp.hospitalTitle}</td>
-      <td><span class="pw-code">${decPassword}</span></td>
-      <td style="text-align: center;">
-        <button type="button" class="btn-admin" style="padding: 4px 8px; font-size: 11px; background: #0284c7;" onclick="changeHospitalPasswordFromVault('${hId}')">✏️ Change</button>
-      </td>
-    `;
+    tr.innerHTML = `<td>${idx++}</td><td style="font-weight:700;color:#1e293b;">${hosp.hospitalTitle}</td><td><span class="pw-code">${decPassword}</span></td><td style="text-align:center;"><button type="button" class="btn-admin" style="padding:4px 8px;font-size:11px;background:#0284c7;" onclick="changeHospitalPasswordFromVault('${hId}')">✏️ Change</button></td>`;
     tbody.appendChild(tr);
   });
-
   document.getElementById("pwVaultModal").style.display = "flex";
 }
 
 async function changeMasterAdminPassword() {
   if (!isSuperAdmin) return;
   const masterKey = await getActiveMasterKey();
-
   const newMaster = prompt("नया एडमिन मास्टर पासवर्ड दर्ज करें:", masterKey);
-  if (newMaster === null) return;
+  if (!newMaster || !newMaster.trim()) return;
   const cleanMaster = newMaster.trim();
-  if (!cleanMaster) { alert("⚠️ पासवर्ड खाली नहीं हो सकता!"); return; }
-
   multiHospitalMaster.masterPasswordToken = encryptToken(cleanMaster, "Rinku_SuperAdmin_Key_2026");
   sessionSuperAdminKey = cleanMaster;
-
   Object.keys(multiHospitalMaster.hospitals).forEach(hId => {
     const hosp = multiHospitalMaster.hospitals[hId];
     if (hosp.encVaultToken) {
@@ -1043,9 +999,7 @@ async function changeMasterAdminPassword() {
       if (oldPass && oldPass !== "********") hosp.encVaultToken = encryptToken(oldPass, cleanMaster);
     }
   });
-
-  saveDatabase(false);
-  openPasswordVault();
+  saveDatabase(false); openPasswordVault();
   alert(`✅ एडमिन मास्टर पासवर्ड बदलकर "${cleanMaster}" कर दिया गया है!`);
 }
 
@@ -1053,225 +1007,124 @@ async function changeHospitalPasswordFromVault(hId) {
   if (!isSuperAdmin) return;
   const targetHosp = multiHospitalMaster.hospitals[hId];
   if (!targetHosp) return;
-
   const masterKey = await getActiveMasterKey();
   const currentPass = targetHosp.encVaultToken ? decryptToken(targetHosp.encVaultToken, masterKey) : "";
-
   const newPass = prompt(`अस्पताल "${targetHosp.hospitalTitle}" का नया पासवर्ड दर्ज करें:`, currentPass);
-  if (newPass === null) return;
+  if (!newPass || !newPass.trim()) return;
   const cleanPass = newPass.trim();
-  if (!cleanPass) { alert("⚠️ पासवर्ड खाली नहीं हो सकता!"); return; }
-
   targetHosp.adminHash = await computeSaltedHash(cleanPass);
   targetHosp.encVaultToken = encryptToken(cleanPass, masterKey);
-
-  saveDatabase(false);
-  openPasswordVault();
-  alert(`✅ पासवर्ड अपडेट हो गया! अब नया पासवर्ड ही काम करेगा।`);
+  saveDatabase(false); openPasswordVault();
+  alert("✅ पासवर्ड अपडेट हो गया!");
 }
 
-function closePasswordVault() {
-  document.getElementById("pwVaultModal").style.display = "none";
-}
+function closePasswordVault() { document.getElementById("pwVaultModal").style.display = "none"; }
 
-// ==============================================================
-// 5. SIGNATURES EDIT LOGIC
-// ==============================================================
 function updateSignaturesFromPanel() {
   if (!isUnlocked) return;
   const cur = getActiveHospitalData();
   if (!cur.signatures) cur.signatures = { preparedBy: "", verifiedBy: "", incharge: "" };
-
   cur.signatures.preparedBy = document.getElementById("inputPreparedBy").value.trim().toUpperCase();
   cur.signatures.verifiedBy = document.getElementById("inputVerifiedBy").value.trim().toUpperCase();
   cur.signatures.incharge = document.getElementById("inputIncharge").value.trim().toUpperCase();
-
   document.getElementById("signPrepDisplay").innerHTML = `<b>${cur.signatures.preparedBy}</b>`;
   document.getElementById("signVerDisplay").innerHTML = `<b>${cur.signatures.verifiedBy}</b>`;
   document.getElementById("signInchDisplay").innerHTML = `<b>${cur.signatures.incharge}</b>`;
-
   markUnsavedAndDebounce();
 }
 
-// ==============================================================
-// 6. CREATE STRICTLY BLANK HOSPITAL
-// ==============================================================
 async function promptAddNewHospital() {
   const newName = prompt("नये अस्पताल का नाम लिखें (Enter Hospital Name):");
   if (!newName || !newName.trim()) return;
   const cleanTitle = newName.trim().toUpperCase();
-
   const enteredPass = await askSecurePassword("नये अस्पताल का पासवर्ड सेट करें", `अस्पताल "${cleanTitle}" का एडमिन पासवर्ड बनाएं:`, "🔑");
-  if (enteredPass === null) return;
+  if (!enteredPass || !enteredPass.trim()) return;
   const cleanPass = enteredPass.trim();
-  if (!cleanPass) { alert("⚠️ पासवर्ड आवश्यक है!"); return; }
-
   const masterKey = await getActiveMasterKey();
-  const saltedHash = await computeSaltedHash(cleanPass);
-  const encVault = encryptToken(cleanPass, masterKey);
   const newId = "hosp_" + Date.now();
-
-  multiHospitalMaster.hospitals[newId] = createBlankHospitalRoster(cleanTitle, saltedHash, encVault);
+  multiHospitalMaster.hospitals[newId] = createBlankHospitalRoster(cleanTitle, await computeSaltedHash(cleanPass), encryptToken(cleanPass, masterKey));
   multiHospitalMaster.activeHospitalId = newId;
   isUnlocked = true;
-
-  refreshHospitalUI();
-  saveDatabase(false);
+  refreshHospitalUI(); saveDatabase(false);
   alert(`✅ नया खाली अस्पताल "${cleanTitle}" बन गया है!\nपासवर्ड: ${cleanPass}`);
 }
 
-// ==============================================================
-// 7. DEPARTMENT STAFF (OPD & IPD) ADD / DELETE
-// ==============================================================
-function addOpdEmployee() {
+function addEmployee(dept) {
   if (!isUnlocked) { alert("⚠️ पहले रोस्टर अनलॉक करें!"); return; }
-  const input = document.getElementById("inputOpdName");
-  if (!input) return;
-  const name = input.value.trim().toUpperCase();
-  if (!name) { alert("कृपया OPD कर्मचारी का नाम लिखें!"); return; }
+  const inputId = dept === 'opd' ? "inputOpdName" : "inputIpdName";
+  const input = document.getElementById(inputId);
+  const name = input ? input.value.trim().toUpperCase() : "";
+  if (!name) { alert(`कृपया ${dept.toUpperCase()} कर्मचारी का नाम लिखें!`); return; }
 
   ensureMonthData(currentYear, currentMonth);
-  const curHosp = getActiveHospitalData();
-  const mKey = getMonthKey(currentYear, currentMonth);
-  const mData = curHosp.monthlyDuties[mKey];
-
-  if (!Array.isArray(mData.opdStaff)) mData.opdStaff = [];
-  mData.opdStaff.push(name);
-  if (!mData.opd[name]) mData.opd[name] = Array(31).fill("");
+  const mData = getActiveHospitalData().monthlyDuties[getMonthKey(currentYear, currentMonth)];
+  const listKey = dept === 'opd' ? 'opdStaff' : 'ipdStaff';
+  mData[listKey].push(name);
+  if (!mData[dept][name]) mData[dept][name] = Array(31).fill("");
 
   input.value = "";
   renderRosterView();
   markUnsavedAndDebounce();
-  showToast(`🌿 OPD में ${name} जुड़ गया!`);
+  showToast(`✅ ${dept.toUpperCase()} में ${name} जुड़ गया!`);
 }
 
-function addIpdEmployee() {
-  if (!isUnlocked) { alert("⚠️️ पहले रोस्टर अनलॉक करें!"); return; }
-  const input = document.getElementById("inputIpdName");
-  if (!input) return;
-  const name = input.value.trim().toUpperCase();
-  if (!name) { alert("कृपया IPD कर्मचारी का नाम लिखें!"); return; }
-
-  ensureMonthData(currentYear, currentMonth);
-  const curHosp = getActiveHospitalData();
-  const mKey = getMonthKey(currentYear, currentMonth);
-  const mData = curHosp.monthlyDuties[mKey];
-
-  if (!Array.isArray(mData.ipdStaff)) mData.ipdStaff = [];
-  mData.ipdStaff.push(name);
-  if (!mData.ipd[name]) mData.ipd[name] = Array(31).fill("");
-
-  input.value = "";
-  renderRosterView();
-  markUnsavedAndDebounce();
-  showToast(`🏥 IPD में ${name} जुड़ गया!`);
-}
+function addOpdEmployee() { addEmployee('opd'); }
+function addIpdEmployee() { addEmployee('ipd'); }
 
 function populateDepartmentDeleteDropdowns() {
   ensureMonthData(currentYear, currentMonth);
-  const curHosp = getActiveHospitalData();
-  const mKey = getMonthKey(currentYear, currentMonth);
-  const mData = curHosp.monthlyDuties[mKey];
-
-  const opdSel = document.getElementById("deleteOpdSelect");
-  if (opdSel) {
-    opdSel.innerHTML = "";
-    (mData.opdStaff || []).forEach((sName, i) => {
+  const mData = getActiveHospitalData().monthlyDuties[getMonthKey(currentYear, currentMonth)];
+  [['opd', 'deleteOpdSelect', 'opdStaff'], ['ipd', 'deleteIpdSelect', 'ipdStaff']].forEach(([, selId, listKey]) => {
+    const sel = document.getElementById(selId);
+    if (!sel) return;
+    sel.innerHTML = "";
+    (mData[listKey] || []).forEach((sName, i) => {
       const opt = document.createElement("option");
       opt.value = i; opt.text = `${i + 1}. ${sName}`;
-      opdSel.appendChild(opt);
+      sel.appendChild(opt);
     });
-  }
-
-  const ipdSel = document.getElementById("deleteIpdSelect");
-  if (ipdSel) {
-    ipdSel.innerHTML = "";
-    (mData.ipdStaff || []).forEach((sName, i) => {
-      const opt = document.createElement("option");
-      opt.value = i; opt.text = `${i + 1}. ${sName}`;
-      ipdSel.appendChild(opt);
-    });
-  }
+  });
 }
 
-function deleteSelectedOpdEmployee() {
+function deleteEmployee(dept) {
   if (!isUnlocked) { alert("⚠️ पहले रोस्टर अनलॉक करें!"); return; }
-  const sel = document.getElementById("deleteOpdSelect");
-  if (!sel) return;
-  const idx = parseInt(sel.value);
-  
+  const selId = dept === 'opd' ? "deleteOpdSelect" : "deleteIpdSelect";
+  const sel = document.getElementById(selId);
+  const idx = sel ? parseInt(sel.value) : NaN;
   ensureMonthData(currentYear, currentMonth);
-  const curHosp = getActiveHospitalData();
-  const mKey = getMonthKey(currentYear, currentMonth);
-  const mData = curHosp.monthlyDuties[mKey];
-
-  if (isNaN(idx) || !mData.opdStaff[idx]) {
-    alert("हटाने के लिए कोई OPD कर्मचारी नहीं चुना गया है!");
-    return;
-  }
-  const empName = mData.opdStaff[idx];
-
-  if (confirm(`क्या आप इस महीने की OPD से "${empName}" को हटाना चाहते हैं?`)) {
-    mData.opdStaff.splice(idx, 1);
-    if (mData.opd) delete mData.opd[empName];
-
+  const mData = getActiveHospitalData().monthlyDuties[getMonthKey(currentYear, currentMonth)];
+  const listKey = dept === 'opd' ? 'opdStaff' : 'ipdStaff';
+  if (Number.isNaN(idx) || !mData[listKey][idx]) { alert("हटाने के लिए कर्मचारी चुनें!"); return; }
+  const empName = mData[listKey][idx];
+  if (confirm(`क्या आप इस महीने की ${dept.toUpperCase()} से "${empName}" को हटाना चाहते हैं?`)) {
+    mData[listKey].splice(idx, 1);
+    delete mData[dept][empName];
+    delete mData.manualTotals[dept][empName];
     renderRosterView();
     markUnsavedAndDebounce();
-    showToast(`🗑️ ${empName} इस महीने की OPD से हटा दिया गया!`);
+    showToast(`🗑️ ${empName} हटा दिया गया!`);
   }
 }
 
-function deleteSelectedIpdEmployee() {
-  if (!isUnlocked) { alert("⚠️ पहले रोस्टर अनलॉक करें!"); return; }
-  const sel = document.getElementById("deleteIpdSelect");
-  if (!sel) return;
-  const idx = parseInt(sel.value);
-  
-  ensureMonthData(currentYear, currentMonth);
-  const curHosp = getActiveHospitalData();
-  const mKey = getMonthKey(currentYear, currentMonth);
-  const mData = curHosp.monthlyDuties[mKey];
+function deleteSelectedOpdEmployee() { deleteEmployee('opd'); }
+function deleteSelectedIpdEmployee() { deleteEmployee('ipd'); }
 
-  if (isNaN(idx) || !mData.ipdStaff[idx]) {
-    alert("हटाने के लिए कोई IPD कर्मचारी नहीं चुना गया है!");
-    return;
-  }
-  const empName = mData.ipdStaff[idx];
-
-  if (confirm(`क्या आप इस महीने की IPD से "${empName}" को हटाना चाहते हैं?`)) {
-    mData.ipdStaff.splice(idx, 1);
-    if (mData.ipd) delete mData.ipd[empName];
-
-    renderRosterView();
-    markUnsavedAndDebounce();
-    showToast(`🗑️ ${empName} इस महीने की IPD से हटा दिया गया!`);
-  }
-}
-
-// ==============================================================
-// 8. SYNC & STORAGE
-// ==============================================================
 function initRealtimeSync() {
   const dot = document.getElementById("syncStatusDot");
   const txt = document.getElementById("syncStatusText");
-
   loadSavedDatabase();
   refreshHospitalUI();
-
   if (!firebaseDb) {
     if (dot) dot.className = "sync-dot offline";
     if (txt) txt.innerText = "Offline Storage";
     return;
   }
-
   firebaseDb.ref("multi_hospital_rosters").on("value", (snapshot) => {
-    if (isLocalEditing) return; // Prevent live overwrite while user is interacting
+    if (isLocalEditing) return;
     const cloudData = snapshot.val();
     if (cloudData && cloudData.hospitals && Object.keys(cloudData.hospitals).length > 0) {
       Object.keys(BASE_DEFAULT_HOSPITALS).forEach(hKey => {
-        if (!cloudData.hospitals[hKey]) {
-          cloudData.hospitals[hKey] = JSON.parse(JSON.stringify(BASE_DEFAULT_HOSPITALS[hKey]));
-        }
+        if (!cloudData.hospitals[hKey]) cloudData.hospitals[hKey] = JSON.parse(JSON.stringify(BASE_DEFAULT_HOSPITALS[hKey]));
       });
       multiHospitalMaster = cloudData;
       localStorage.setItem(STORAGE_KEY, JSON.stringify(cloudData));
@@ -1287,14 +1140,13 @@ function saveDatabase(showAlertPopup = true) {
   isLocalEditing = true;
   localStorage.setItem(STORAGE_KEY, JSON.stringify(multiHospitalMaster));
   hasUnsavedChanges = false;
-
   if (firebaseDb) {
     firebaseDb.ref("multi_hospital_rosters").set(multiHospitalMaster).then(() => {
       isLocalEditing = false;
       if (showAlertPopup) { alert("✅ डेटा सुरक्षित सेव हो गया!"); showToast("☁️ Synced!"); }
     }).catch(() => {
       isLocalEditing = false;
-      if (showAlertPopup) { alert("✅ लोकल सेव हो गया!"); }
+      if (showAlertPopup) alert("✅ लोकल सेव हो गया!");
     });
   } else {
     isLocalEditing = false;
@@ -1308,9 +1160,7 @@ function loadSavedDatabase() {
       const parsed = JSON.parse(raw);
       if (parsed && parsed.hospitals) {
         Object.keys(BASE_DEFAULT_HOSPITALS).forEach(hKey => {
-          if (!parsed.hospitals[hKey]) {
-            parsed.hospitals[hKey] = JSON.parse(JSON.stringify(BASE_DEFAULT_HOSPITALS[hKey]));
-          }
+          if (!parsed.hospitals[hKey]) parsed.hospitals[hKey] = JSON.parse(JSON.stringify(BASE_DEFAULT_HOSPITALS[hKey]));
         });
         multiHospitalMaster = parsed;
       }
@@ -1341,21 +1191,17 @@ async function deleteCurrentHospital() {
   const currentHospital = getActiveHospitalData();
   const keys = Object.keys(multiHospitalMaster.hospitals);
   if (keys.length <= 1) { alert("कम से कम एक अस्पताल रहना अनिवार्य है!"); return; }
-
   if (!isSuperAdmin) {
     const verifyPin = await askSecurePassword("अस्पताल हटाने का सत्यापन", `"${currentHospital.hospitalTitle}" को हटाने के लिए पासवर्ड दें:`, "⚠️");
-    if (verifyPin === null) return;
-    const cleanPin = verifyPin.trim();
-    const inputHash = await computeSaltedHash(cleanPin);
+    if (!verifyPin) return;
+    const inputHash = await computeSaltedHash(verifyPin.trim());
     if (inputHash !== currentHospital.adminHash) { alert("❌ गलत पासवर्ड!"); return; }
   }
-
   if (confirm(`⚠️ क्या आप "${currentHospital.hospitalTitle}" को हमेशा के लिए हटाना चाहते हैं?`)) {
     const deletingId = multiHospitalMaster.activeHospitalId;
     delete multiHospitalMaster.hospitals[deletingId];
     multiHospitalMaster.activeHospitalId = Object.keys(multiHospitalMaster.hospitals)[0];
     localStorage.setItem(STORAGE_KEY, JSON.stringify(multiHospitalMaster));
-
     if (firebaseDb) {
       firebaseDb.ref(`multi_hospital_rosters/hospitals/${deletingId}`).remove();
       firebaseDb.ref("multi_hospital_rosters").set(multiHospitalMaster);
@@ -1379,17 +1225,13 @@ function onHospitalNameEdited() {
 function refreshHospitalUI() {
   const current = getActiveHospitalData();
   document.getElementById("hospitalNameDisplay").innerText = current.hospitalTitle;
-  
   if (!current.signatures) current.signatures = { preparedBy: "", verifiedBy: "", incharge: "" };
-  
   document.getElementById("inputPreparedBy").value = current.signatures.preparedBy || "";
   document.getElementById("inputVerifiedBy").value = current.signatures.verifiedBy || "";
   document.getElementById("inputIncharge").value = current.signatures.incharge || "";
-
   document.getElementById("signPrepDisplay").innerHTML = `<b>${current.signatures.preparedBy || ""}</b>`;
   document.getElementById("signVerDisplay").innerHTML = `<b>${current.signatures.verifiedBy || ""}</b>`;
   document.getElementById("signInchDisplay").innerHTML = `<b>${current.signatures.incharge || ""}</b>`;
-
   populateHospitalDropdown();
   ensureMonthData(currentYear, currentMonth);
   renderRosterView();
@@ -1397,9 +1239,7 @@ function refreshHospitalUI() {
 }
 
 window.addEventListener("beforeunload", function (e) {
-  if (hasUnsavedChanges && isUnlocked) {
-    e.preventDefault(); e.returnValue = "बदलाव सेव करना चाहते हैं?"; return e.returnValue;
-  }
+  if (hasUnsavedChanges && isUnlocked) { e.preventDefault(); e.returnValue = "बदलाव सेव करना चाहते हैं?"; return e.returnValue; }
 });
 
 let autoSaveTimer = null;
@@ -1457,9 +1297,9 @@ function onDateConfigChange() {
 
 function setupColGroup(numDays) {
   const colGroup = document.getElementById("tableColGroup");
-  let cgHtml = `<col style="width: 22px;"><col style="width: 120px;">`;
-  for (let d = 1; d <= numDays; d++) cgHtml += `<col style="width: 21px;">`;
-  cgHtml += `<col style="width: 36px;"><col style="width: 34px;"><col style="width: 34px;">`;
+  let cgHtml = `<col style="width: 22px;"><col style="width: 112px;">`;
+  for (let d = 1; d <= numDays; d++) cgHtml += `<col style="width: 20px;">`;
+  cgHtml += `<col style="width: 34px;"><col style="width: 26px;"><col style="width: 26px;"><col style="width: 28px;"><col style="width: 28px;"><col style="width: 34px;">`;
   colGroup.innerHTML = cgHtml;
 }
 
@@ -1472,33 +1312,31 @@ function renderRosterView() {
 }
 
 function generateHeaderRowHtml(numDays) {
-  let dHtml = `<tr style="background:#d8e8f5; height:19px;"><th style="font-size:7.5px;">#</th><th style="text-align:left; padding-left:6px; font-size:8px;">STAFF NAME</th>`;
+  let dHtml = `<tr style="background:#d8e8f5; height:17px;"><th style="font-size:7px;">#</th><th style="text-align:left; padding-left:5px; font-size:7.5px;">STAFF NAME</th>`;
   for (let d = 1; d <= numDays; d++) {
-    const dateObj = new Date(currentYear, currentMonth, d);
-    const dayName = DAYS_OF_WEEK[dateObj.getDay()];
-    const isSun = (dayName === "SUN") ? "sun-header" : "";
-    dHtml += `<th class="${isSun}">${d}</th>`;
+    const dayName = DAYS_OF_WEEK[new Date(currentYear, currentMonth, d).getDay()];
+    dHtml += `<th class="${dayName === "SUN" ? "sun-header" : ""}">${d}</th>`;
   }
-  dHtml += `<th style="background:#dcfce7; color:#166534; font-size:7.5px;">DUTY</th><th style="background:#fef9c3; color:#854d0e; font-size:7.5px;">OFF</th><th style="font-size:7.5px;">TOTAL</th></tr>`;
+  dHtml += `<th style="background:#dcfce7;color:#166534;font-size:6.8px;">DUTY</th><th style="background:#bbf7d0;color:#166534;font-size:6.8px;">GH</th><th style="background:#fff2a8;color:#854d0e;font-size:6.8px;">L</th><th style="background:#fef9c3;color:#854d0e;font-size:6.8px;">OFF</th><th style="background:#ffedd5;color:#9a3412;font-size:6.8px;">H.L</th><th style="background:#e0f2fe;color:#0369a1;font-size:6.8px;">WORK</th></tr>`;
 
-  let dayHtml = `<tr style="background:#eef6fc; height:18px;"><th style="font-size:7px; color:#64748b;">NO.</th><th style="text-align:left; padding-left:6px; font-size:7px; color:#64748b;">EMPLOYEE</th>`;
+  let dayHtml = `<tr style="background:#eef6fc; height:16px;"><th style="font-size:6.5px;color:#64748b;">NO.</th><th style="text-align:left;padding-left:5px;font-size:6.5px;color:#64748b;">EMPLOYEE</th>`;
   for (let d = 1; d <= numDays; d++) {
-    const dateObj = new Date(currentYear, currentMonth, d);
-    const dayName = DAYS_OF_WEEK[dateObj.getDay()];
-    const isSun = (dayName === "SUN") ? "sun-header" : "";
-    dayHtml += `<th class="${isSun}" style="font-size:7px;">${dayName}</th>`;
+    const dayName = DAYS_OF_WEEK[new Date(currentYear, currentMonth, d).getDay()];
+    dayHtml += `<th class="${dayName === "SUN" ? "sun-header" : ""}" style="font-size:6.5px;">${dayName}</th>`;
   }
-  dayHtml += `<th style="background:#dcfce7; color:#166534; font-size:7px;">DAYS</th><th style="background:#fef9c3; color:#854d0e; font-size:7.5px;">DAYS</th><th style="font-size:7px; color:#64748b;">DAYS</th></tr>`;
+  dayHtml += `<th style="background:#dcfce7;color:#166534;font-size:6.3px;">TOT</th><th style="background:#bbf7d0;color:#166534;font-size:6.3px;">Reg.</th><th style="background:#fff2a8;color:#854d0e;font-size:6.3px;">DAYS</th><th style="background:#fef9c3;color:#854d0e;font-size:6.3px;">DAYS</th><th style="background:#ffedd5;color:#9a3412;font-size:6.3px;">DAYS</th><th style="background:#e0f2fe;color:#0369a1;font-size:6.3px;">DAYS</th></tr>`;
   return dHtml + dayHtml;
 }
 
 function parseDutyCode(code) {
-  if (!code) return { duty: 0, off: 0, cls: "" };
+  if (!code) return { duty: 0, gh: 0, leave: 0, off: 0, hl: 0, work: 0, cls: "" };
   const str = code.trim().toUpperCase();
-  if (str.includes("+") || ["MN", "NM", "NE", "EN", "ME", "EM"].includes(str)) return { duty: 2, off: 0, cls: "color-double" };
-  if (str === "GH" || str === "GHD") return { duty: 1, off: 0, cls: "color-gh" };
-  if (str === "OFF" || str === "WO" || str === "W/O") return { duty: 0, off: 1, cls: "color-off" };
-  return { duty: 1, off: 0, cls: "color-single-white" };
+  if (str.includes("+") || ["MN", "NM", "NE", "EN", "ME", "EM"].includes(str)) return { duty: 2, gh: 0, leave: 0, off: 0, hl: 0, work: 2, cls: "color-double" };
+  if (str === "GH" || str === "GHD") return { duty: 1, gh: 1, leave: 0, off: 0, hl: 0, work: 1, cls: "color-gh" };
+  if (str === "OFF" || str === "WO" || str === "W/O") return { duty: 0, gh: 0, leave: 0, off: 1, hl: 0, work: 0, cls: "color-off" };
+  if (["H.L", "HL", "HD", "HALF"].includes(str)) return { duty: 0.5, gh: 0, leave: 0, off: 0, hl: 1, work: 0.5, cls: "color-single-white" };
+  if (["L", "CL", "EL", "SL", "PL"].includes(str)) return { duty: 0, gh: 0, leave: 1, off: 0, hl: 0, work: 0, cls: "color-leave" };
+  return { duty: 1, gh: 0, leave: 0, off: 0, hl: 0, work: 1, cls: "color-single-white" };
 }
 
 function buildTable(numDays) {
@@ -1507,20 +1345,19 @@ function buildTable(numDays) {
   const mKey = getMonthKey(currentYear, currentMonth);
   ensureMonthData(currentYear, currentMonth);
   const mData = currentHospital.monthlyDuties[mKey];
+  const totalCols = numDays + 8;
 
-  let html = `<tr><td colspan="${numDays + 5}" class="dept-banner opd-banner">1. OPD REGISTRATION DEPARTMENT</td></tr>`;
+  let html = `<tr><td colspan="${totalCols}" class="dept-banner opd-banner">1. OPD REGISTRATION DEPARTMENT</td></tr>`;
   html += generateHeaderRowHtml(numDays);
   (mData.opdStaff || []).forEach((staffName, idx) => {
-    const dutiesArr = mData.opd[staffName] || Array(31).fill("");
-    html += buildStaffRow("opd", idx, staffName, dutiesArr, numDays);
+    html += buildStaffRow("opd", idx, staffName, mData.opd[staffName] || Array(31).fill(""), numDays);
   });
 
-  html += `<tr><td colspan="${numDays + 5}" style="height:6px; background:#f1f5f9;"></td></tr>`;
-  html += `<tr><td colspan="${numDays + 5}" class="dept-banner ipd-banner">2. IPD REGISTRATION DEPARTMENT</td></tr>`;
+  html += `<tr><td colspan="${totalCols}" style="height:4px;background:#f1f5f9;"></td></tr>`;
+  html += `<tr><td colspan="${totalCols}" class="dept-banner ipd-banner">2. IPD REGISTRATION DEPARTMENT</td></tr>`;
   html += generateHeaderRowHtml(numDays);
   (mData.ipdStaff || []).forEach((staffName, idx) => {
-    const dutiesArr = mData.ipd[staffName] || Array(31).fill("");
-    html += buildStaffRow("ipd", idx, staffName, dutiesArr, numDays);
+    html += buildStaffRow("ipd", idx, staffName, mData.ipd[staffName] || Array(31).fill(""), numDays);
   });
 
   tbody.innerHTML = html;
@@ -1529,13 +1366,21 @@ function buildTable(numDays) {
 }
 
 function buildStaffRow(dept, idx, staffName, dutiesArr, numDays) {
-  let row = `<tr><td>${idx + 1}</td><td class="staff-name-col"><input type="text" class="staff-name-input" value="${staffName}" ${isUnlocked ? '' : 'readonly'} onchange="modifyStaffName('${dept}', ${idx}, this.value)"></td>`;
+  const ro = isUnlocked ? "" : "readonly";
+  let row = `<tr><td>${idx + 1}</td><td class="staff-name-col"><input type="text" class="staff-name-input" value="${staffName}" ${ro} onchange="modifyStaffName('${dept}', ${idx}, this.value)"></td>`;
   for (let d = 0; d < numDays; d++) {
     const val = dutiesArr[d] || "";
     const res = parseDutyCode(val);
-    row += `<td class="${res.cls}"><input type="text" class="duty-cell-input" value="${val}" ${isUnlocked ? '' : 'readonly'} oninput="onDutyInput(this, '${dept}', '${staffName}', ${d})" onblur="recomputeTotals(${numDays})"></td>`;
+    row += `<td class="${res.cls}"><input type="text" class="duty-cell-input" value="${val}" ${ro} oninput="onDutyInput(this, '${dept}', '${staffName}', ${d})" onblur="recomputeTotals(${numDays})"></td>`;
   }
-  row += `<td id="${dept}_tot_duty_${idx}" class="tot-duty-cell">0</td><td id="${dept}_tot_off_${idx}" class="tot-off-cell">0</td><td id="${dept}_tot_days_${idx}" class="tot-days-cell">${numDays}</td></tr>`;
+  row += `
+    <td class="tot-duty-cell"><input type="text" id="${dept}_tot_duty_${idx}" class="total-edit-input" value="0" ${ro} onchange="onManualTotalEdit('${dept}', '${staffName}', 'duty', this.value)"></td>
+    <td id="${dept}_tot_gh_${idx}" class="tot-gh-cell">0</td>
+    <td class="tot-l-cell"><input type="text" id="${dept}_tot_l_${idx}" class="total-edit-input" value="0" ${ro} onchange="onManualTotalEdit('${dept}', '${staffName}', 'leave', this.value)"></td>
+    <td class="tot-off-cell"><input type="text" id="${dept}_tot_off_${idx}" class="total-edit-input" value="0" ${ro} onchange="onManualTotalEdit('${dept}', '${staffName}', 'off', this.value)"></td>
+    <td class="tot-hl-cell"><input type="text" id="${dept}_tot_hl_${idx}" class="total-edit-input" value="0" ${ro} onchange="onManualTotalEdit('${dept}', '${staffName}', 'hl', this.value)"></td>
+    <td class="tot-work-cell"><input type="text" id="${dept}_tot_work_${idx}" class="total-edit-input" value="0" ${ro} onchange="onManualTotalEdit('${dept}', '${staffName}', 'work', this.value)"></td>
+  </tr>`;
   return row;
 }
 
@@ -1543,15 +1388,29 @@ function onDutyInput(elem, dept, staffName, dayIdx) {
   if (!isUnlocked) return;
   isLocalEditing = true;
   const upperVal = elem.value.toUpperCase();
-  const currentHospital = getActiveHospitalData();
-  const mKey = getMonthKey(currentYear, currentMonth);
-  const mData = currentHospital.monthlyDuties[mKey];
-  const deptObj = dept === 'opd' ? mData.opd : mData.ipd;
-
-  if (!deptObj[staffName]) deptObj[staffName] = Array(31).fill("");
-  deptObj[staffName][dayIdx] = upperVal;
-  
+  const mData = getActiveHospitalData().monthlyDuties[getMonthKey(currentYear, currentMonth)];
+  if (!mData[dept][staffName]) mData[dept][staffName] = Array(31).fill("");
+  mData[dept][staffName][dayIdx] = upperVal;
   elem.parentElement.className = parseDutyCode(upperVal).cls;
+  recomputeTotals();
+  markUnsavedAndDebounce();
+  setTimeout(() => { isLocalEditing = false; }, 800);
+}
+
+function onManualTotalEdit(dept, staffName, field, rawVal) {
+  if (!isUnlocked || field === "gh") return;
+  isLocalEditing = true;
+  ensureMonthData(currentYear, currentMonth);
+  const mData = getActiveHospitalData().monthlyDuties[getMonthKey(currentYear, currentMonth)];
+  if (!mData.manualTotals[dept][staffName]) mData.manualTotals[dept][staffName] = {};
+
+  const cleaned = rawVal.trim();
+  if (cleaned === "") {
+    delete mData.manualTotals[dept][staffName][field];
+  } else {
+    const num = parseFloat(cleaned);
+    if (!Number.isNaN(num)) mData.manualTotals[dept][staffName][field] = num;
+  }
   recomputeTotals();
   markUnsavedAndDebounce();
   setTimeout(() => { isLocalEditing = false; }, 800);
@@ -1559,25 +1418,45 @@ function onDutyInput(elem, dept, staffName, dayIdx) {
 
 function recomputeTotals(numDays) {
   if (!numDays) numDays = getDaysInMonth(currentYear, currentMonth);
-  const currentHospital = getActiveHospitalData();
-  const mKey = getMonthKey(currentYear, currentMonth);
-  const mData = currentHospital.monthlyDuties[mKey] || {};
+  const mData = getActiveHospitalData().monthlyDuties[getMonthKey(currentYear, currentMonth)] || {};
+  const manualMap = mData.manualTotals || {};
 
   ["opd", "ipd"].forEach(dept => {
     const staffList = dept === 'opd' ? mData.opdStaff : mData.ipdStaff;
-    const deptObj = dept === 'opd' ? mData.opd : mData.ipd;
+    const deptObj = mData[dept] || {};
+    const deptManual = manualMap[dept] || {};
 
     (staffList || []).forEach((staffName, idx) => {
-      const dutiesArr = (deptObj && deptObj[staffName]) ? deptObj[staffName] : [];
-      let totalDuty = 0, totalOff = 0;
+      const dutiesArr = deptObj[staffName] || [];
+      let auto = { duty: 0, gh: 0, leave: 0, off: 0, hl: 0, work: 0 };
       for (let d = 0; d < numDays; d++) {
         const res = parseDutyCode(dutiesArr[d] || "");
-        totalDuty += res.duty; totalOff += res.off;
+        auto.duty += res.duty; auto.gh += res.gh; auto.leave += res.leave;
+        auto.off += res.off; auto.hl += res.hl; auto.work += res.work;
       }
-      const dCell = document.getElementById(`${dept}_tot_duty_${idx}`);
-      const oCell = document.getElementById(`${dept}_tot_off_${idx}`);
-      if (dCell) dCell.innerText = totalDuty;
-      if (oCell) oCell.innerText = totalOff;
+      const ov = deptManual[staffName] || {};
+      const values = {
+        duty: ov.duty !== undefined ? ov.duty : auto.duty,
+        gh: auto.gh,
+        leave: ov.leave !== undefined ? ov.leave : auto.leave,
+        off: ov.off !== undefined ? ov.off : auto.off,
+        hl: ov.hl !== undefined ? ov.hl : auto.hl,
+        work: ov.work !== undefined ? ov.work : auto.work
+      };
+
+      const dInput = document.getElementById(`${dept}_tot_duty_${idx}`);
+      const ghCell = document.getElementById(`${dept}_tot_gh_${idx}`);
+      const lInput = document.getElementById(`${dept}_tot_l_${idx}`);
+      const oInput = document.getElementById(`${dept}_tot_off_${idx}`);
+      const hlInput = document.getElementById(`${dept}_tot_hl_${idx}`);
+      const wInput = document.getElementById(`${dept}_tot_work_${idx}`);
+
+      if (dInput && document.activeElement !== dInput) dInput.value = values.duty;
+      if (ghCell) ghCell.innerText = values.gh;
+      if (lInput && document.activeElement !== lInput) lInput.value = values.leave;
+      if (oInput && document.activeElement !== oInput) oInput.value = values.off;
+      if (hlInput && document.activeElement !== hlInput) hlInput.value = values.hl;
+      if (wInput && document.activeElement !== wInput) wInput.value = values.work;
     });
   });
 }
@@ -1585,93 +1464,95 @@ function recomputeTotals(numDays) {
 function modifyStaffName(dept, idx, newName) {
   if (!isUnlocked) return;
   isLocalEditing = true;
-  const currentHospital = getActiveHospitalData();
-  const mKey = getMonthKey(currentYear, currentMonth);
-  const mData = currentHospital.monthlyDuties[mKey];
-  
-  const staffList = dept === 'opd' ? mData.opdStaff : mData.ipdStaff;
-  const deptObj = dept === 'opd' ? mData.opd : mData.ipd;
-
-  const oldName = staffList[idx];
+  const mData = getActiveHospitalData().monthlyDuties[getMonthKey(currentYear, currentMonth)];
+  const listKey = dept === 'opd' ? 'opdStaff' : 'ipdStaff';
+  const oldName = mData[listKey][idx];
   const cleaned = newName.trim().toUpperCase();
   if (!cleaned || cleaned === oldName) { isLocalEditing = false; return; }
 
-  staffList[idx] = cleaned;
-  if (deptObj[oldName]) {
-    deptObj[cleaned] = deptObj[oldName];
-    delete deptObj[oldName];
-  } else {
-    deptObj[cleaned] = Array(31).fill("");
-  }
+  mData[listKey][idx] = cleaned;
+  mData[dept][cleaned] = mData[dept][oldName] || Array(31).fill("");
+  delete mData[dept][oldName];
 
+  if (mData.manualTotals[dept][oldName] !== undefined) {
+    mData.manualTotals[dept][cleaned] = mData.manualTotals[dept][oldName];
+    delete mData.manualTotals[dept][oldName];
+  }
   populateDepartmentDeleteDropdowns();
   markUnsavedAndDebounce();
   setTimeout(() => { isLocalEditing = false; }, 800);
 }
 
-// 📄 Direct PDF Download
 function downloadPdfDirect() {
   if (!isUnlocked) { alert("⚠️ पहले रोस्टर अनलॉक करें!"); return; }
   showToast("⏳ PDF तैयार हो रही है...");
   const element = document.getElementById('printArea');
   const opt = {
-    margin: [2, 2, 2, 2],
+    margin: [3, 3, 3, 3],
     filename: `Duty_Roster_${MONTH_NAMES[currentMonth]}_${currentYear}.pdf`,
-    image: { type: 'jpeg', quality: 1.0 },
-    html2canvas: { scale: 3.5, useCORS: true },
-    jsPDF: { unit: 'mm', format: 'a4', orientation: 'landscape', compress: true }
+    image: { type: 'jpeg', quality: 0.98 },
+    html2canvas: { scale: 2, useCORS: true, scrollY: 0 },
+    jsPDF: { unit: 'mm', format: 'a4', orientation: 'landscape', compress: true },
+    pagebreak: { mode: ['avoid-all'] }
   };
   html2pdf().set(opt).from(element).save().then(() => showToast("✅ PDF डाउनलोड हो गई!")).catch(() => showToast("❌ PDF डाउनलोड विफल!"));
 }
 
-// 📲 WhatsApp Share
 function shareToWhatsApp() {
   if (!isUnlocked) { alert("⚠️ पहले रोस्टर अनलॉक करें!"); return; }
   const currentHospital = getActiveHospitalData();
-  let text = `*🏥 ${currentHospital.hospitalTitle}*\n*📋 ROSTER - ${MONTH_NAMES[currentMonth]} ${currentYear}*\n\nडिपार्टमेंट: OPD & IPD Registration`;
+  const text = `*🏥 ${currentHospital.hospitalTitle}*\n*📋 ROSTER - ${MONTH_NAMES[currentMonth]} ${currentYear}*\n\nडिपार्टमेंट: OPD & IPD Registration`;
   if (navigator.share) {
-    navigator.share({ title: 'Duty Roster', text: text }).catch(() => {});
+    navigator.share({ title: 'Duty Roster', text }).catch(() => {});
   } else {
     window.open(`https://api.whatsapp.com/send?text=${encodeURIComponent(text)}`, '_blank');
   }
 }
 
-// 📊 Excel Export
 function exportDutyRosterToExcel() {
   if (!isUnlocked) { alert("⚠️ पहले रोस्टर अनलॉक करें!"); return; }
   const currentHospital = getActiveHospitalData();
   const numDays = getDaysInMonth(currentYear, currentMonth);
-  const mKey = getMonthKey(currentYear, currentMonth);
-  const mData = currentHospital.monthlyDuties[mKey] || { opdStaff: [], ipdStaff: [], opd: {}, ipd: {} };
+  const mData = currentHospital.monthlyDuties[getMonthKey(currentYear, currentMonth)] || { opdStaff: [], ipdStaff: [], opd: {}, ipd: {}, manualTotals: { opd: {}, ipd: {} } };
 
   const wb = XLSX.utils.book_new();
   const data = [[currentHospital.hospitalTitle], [`MONTH: ${MONTH_NAMES[currentMonth]} ${currentYear}`], []];
 
-  function addExcelSec(title, staffList, deptObj) {
+  function addExcelSec(title, deptKey, staffList, deptObj) {
     data.push([title]);
     const r1 = ["#", "STAFF NAME"];
     for (let d = 1; d <= numDays; d++) r1.push(d);
-    r1.push("TOTAL DUTY", "TOTAL OFF");
+    r1.push("DUTY", "GH", "L", "OFF", "H.L", "WORKING DAYS");
     data.push(r1);
 
+    const deptManual = (mData.manualTotals && mData.manualTotals[deptKey]) ? mData.manualTotals[deptKey] : {};
     (staffList || []).forEach((sName, i) => {
       const row = [i + 1, sName];
       const dArr = (deptObj && deptObj[sName]) ? deptObj[sName] : [];
-      let dCount = 0, offCount = 0;
+      let auto = { duty: 0, gh: 0, leave: 0, off: 0, hl: 0, work: 0 };
       for (let d = 0; d < numDays; d++) {
         const val = dArr[d] || "";
         row.push(val);
         const res = parseDutyCode(val);
-        dCount += res.duty; offCount += res.off;
+        auto.duty += res.duty; auto.gh += res.gh; auto.leave += res.leave;
+        auto.off += res.off; auto.hl += res.hl; auto.work += res.work;
       }
-      row.push(dCount, offCount);
+      const ov = deptManual[sName] || {};
+      row.push(
+        ov.duty !== undefined ? ov.duty : auto.duty,
+        auto.gh,
+        ov.leave !== undefined ? ov.leave : auto.leave,
+        ov.off !== undefined ? ov.off : auto.off,
+        ov.hl !== undefined ? ov.hl : auto.hl,
+        ov.work !== undefined ? ov.work : auto.work
+      );
       data.push(row);
     });
     data.push([]);
   }
 
-  addExcelSec("1. OPD", mData.opdStaff, mData.opd);
-  addExcelSec("2. IPD", mData.ipdStaff, mData.ipd);
+  addExcelSec("1. OPD", "opd", mData.opdStaff, mData.opd);
+  addExcelSec("2. IPD", "ipd", mData.ipdStaff, mData.ipd);
 
   const ws = XLSX.utils.aoa_to_sheet(data);
   XLSX.utils.book_append_sheet(wb, ws, "Roster");
