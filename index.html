@@ -4,11 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Hospital Duty Roster Pro - Secure Multi-Hospital System</title>
-<!-- SheetJS for Offline Excel Export -->
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
-<!-- html2pdf.js for Direct 1-Click PDF Download -->
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
-<!-- Firebase App & Realtime Database SDKs -->
 <script src="https://www.gstatic.com/firebasejs/9.22.1/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/9.22.1/firebase-database-compat.js"></script>
 
@@ -35,180 +32,37 @@
     min-height: 100vh;
   }
 
-  .sync-indicator {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    font-size: 11px;
-    font-weight: 700;
-    padding: 3px 10px;
-    border-radius: 20px;
-    background: #e2e8f0;
-    color: #334155;
-  }
-  .sync-dot {
-    width: 9px;
-    height: 9px;
-    border-radius: 50%;
-    background: #10b981;
-    display: inline-block;
-    box-shadow: 0 0 6px #10b981;
-  }
+  .sync-indicator { display: inline-flex; align-items: center; gap: 6px; font-size: 11px; font-weight: 700; padding: 3px 10px; border-radius: 20px; background: #e2e8f0; color: #334155; }
+  .sync-dot { width: 9px; height: 9px; border-radius: 50%; background: #10b981; display: inline-block; box-shadow: 0 0 6px #10b981; }
   .sync-dot.offline { background: #ef4444; box-shadow: none; }
 
-  .admin-badge {
-    display: inline-flex;
-    align-items: center;
-    gap: 5px;
-    font-size: 11px;
-    font-weight: 800;
-    padding: 3px 10px;
-    border-radius: 20px;
-    margin-left: 6px;
-    cursor: pointer;
-  }
+  .admin-badge { display: inline-flex; align-items: center; gap: 5px; font-size: 11px; font-weight: 800; padding: 3px 10px; border-radius: 20px; margin-left: 6px; cursor: pointer; }
   .admin-locked { background: #fee2e2; color: #991b1b; border: 1px solid #f87171; }
   .admin-unlocked { background: #dcfce7; color: #166534; border: 1px solid #4ade80; }
   .admin-super { background: #fef3c7; color: #92400e; border: 1px solid #f59e0b; }
 
-  #statusToast {
-    position: fixed;
-    bottom: 24px;
-    right: 24px;
-    background: #0f172a;
-    color: #ffffff;
-    padding: 12px 20px;
-    border-radius: 8px;
-    font-size: 13.5px;
-    font-weight: 700;
-    box-shadow: 0 8px 24px rgba(0,0,0,0.3);
-    display: none;
-    z-index: 99999;
-    transition: opacity 0.3s ease;
-    border-left: 4px solid #10b981;
-  }
+  #statusToast { position: fixed; bottom: 24px; right: 24px; background: #0f172a; color: #ffffff; padding: 12px 20px; border-radius: 8px; font-size: 13.5px; font-weight: 700; box-shadow: 0 8px 24px rgba(0,0,0,0.3); display: none; z-index: 99999; transition: opacity 0.3s ease; border-left: 4px solid #10b981; }
 
-  /* 👑 WELCOME OWNER ANIMATION MODAL */
-  #ownerWelcomeModal {
-    display: none;
-    position: fixed;
-    top: 0; left: 0; width: 100%; height: 100%;
-    background: rgba(12, 30, 51, 0.92);
-    backdrop-filter: blur(8px);
-    z-index: 9999999;
-    justify-content: center;
-    align-items: center;
-    flex-direction: column;
-    animation: fadeInModal 0.4s ease;
-  }
-  .welcome-card {
-    background: linear-gradient(135deg, #fef3c7 0%, #fffbeb 100%);
-    border: 3px solid #f59e0b;
-    border-radius: 20px;
-    padding: 35px 50px;
-    text-align: center;
-    box-shadow: 0 20px 50px rgba(245, 158, 11, 0.4);
-    animation: scaleUpBounce 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-    max-width: 480px;
-    width: 90%;
-  }
-  @keyframes scaleUpBounce {
-    0% { transform: scale(0.3); opacity: 0; }
-    100% { transform: scale(1); opacity: 1; }
-  }
-  @keyframes fadeInModal {
-    from { opacity: 0; } to { opacity: 1; }
-  }
+  #ownerWelcomeModal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(12, 30, 51, 0.92); backdrop-filter: blur(8px); z-index: 9999999; justify-content: center; align-items: center; flex-direction: column; animation: fadeInModal 0.4s ease; }
+  .welcome-card { background: linear-gradient(135deg, #fef3c7 0%, #fffbeb 100%); border: 3px solid #f59e0b; border-radius: 20px; padding: 35px 50px; text-align: center; box-shadow: 0 20px 50px rgba(245, 158, 11, 0.4); animation: scaleUpBounce 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275); max-width: 480px; width: 90%; }
+  @keyframes scaleUpBounce { 0% { transform: scale(0.3); opacity: 0; } 100% { transform: scale(1); opacity: 1; } }
+  @keyframes fadeInModal { from { opacity: 0; } to { opacity: 1; } }
 
-  .modal-overlay {
-    display: none;
-    position: fixed;
-    top: 0; left: 0; width: 100%; height: 100%;
-    background: rgba(15, 23, 42, 0.65);
-    backdrop-filter: blur(2px);
-    z-index: 999999;
-    justify-content: center;
-    align-items: center;
-  }
-  .modal-box {
-    background: #ffffff;
-    border-radius: 12px;
-    padding: 24px 28px;
-    max-width: 520px;
-    width: 92%;
-    box-shadow: 0 12px 30px rgba(0,0,0,0.35);
-    text-align: center;
-    border: 2px solid #0b62a4;
-  }
+  .modal-overlay { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(15, 23, 42, 0.65); backdrop-filter: blur(2px); z-index: 999999; justify-content: center; align-items: center; }
+  .modal-box { background: #ffffff; border-radius: 12px; padding: 24px 28px; max-width: 520px; width: 92%; box-shadow: 0 12px 30px rgba(0,0,0,0.35); text-align: center; border: 2px solid #0b62a4; }
 
-  .control-panel {
-    background: #ffffff;
-    border-radius: 8px;
-    padding: 14px 18px;
-    margin-bottom: 12px;
-    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
-    border: 1px solid #cbd5e1;
-  }
-  .panel-header {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    align-items: center;
-    gap: 10px;
-    margin-bottom: 12px;
-  }
-  .app-title {
-    font-size: 16px;
-    font-weight: 800;
-    color: #0b62a4;
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    flex-wrap: wrap;
-  }
-  .hospital-bar {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 8px;
-    background: #e0f2fe;
-    padding: 8px 12px;
-    border-radius: 6px;
-    margin-bottom: 12px;
-    border: 1px solid #bae6fd;
-  }
-  .hospital-bar select {
-    font-weight: 700;
-    padding: 6px 10px;
-    border-radius: 5px;
-    border: 1.5px solid #0284c7;
-    background: #ffffff;
-    color: #0369a1;
-    max-width: 320px;
-  }
-  .action-buttons {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-  }
-  button {
-    padding: 8px 13px;
-    font-size: 12px;
-    font-weight: 700;
-    border: none;
-    border-radius: 6px;
-    cursor: pointer;
-    transition: 0.2s ease;
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-  }
+  .control-panel { background: #ffffff; border-radius: 8px; padding: 14px 18px; margin-bottom: 12px; box-shadow: 0 2px 8px rgba(0,0,0,0.08); border: 1px solid #cbd5e1; }
+  .panel-header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 12px; }
+  .app-title { font-size: 16px; font-weight: 800; color: #0b62a4; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+  .hospital-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; background: #e0f2fe; padding: 8px 12px; border-radius: 6px; margin-bottom: 12px; border: 1px solid #bae6fd; }
+  .hospital-bar select { font-weight: 700; padding: 6px 10px; border-radius: 5px; border: 1.5px solid #0284c7; background: #ffffff; color: #0369a1; max-width: 320px; }
+  .action-buttons { display: flex; flex-wrap: wrap; gap: 8px; }
+  button { padding: 8px 13px; font-size: 12px; font-weight: 700; border: none; border-radius: 6px; cursor: pointer; transition: 0.2s ease; display: inline-flex; align-items: center; gap: 6px; }
   .btn-print { background: #0284c7; color: #fff; }
   .btn-pdf { background: #e11d48; color: #fff; }
   .btn-whatsapp { background: #25d366; color: #fff; }
   .btn-excel { background: #16a34a; color: #fff; }
   .btn-save { background: #0b62a4; color: #fff; }
-  .btn-exit { background: #475569; color: #fff; }
   .btn-backup { background: #6366f1; color: #fff; }
   .btn-reset { background: #94a3b8; color: #fff; }
   .btn-add { background: #0d9488; color: #fff; padding: 6px 12px; }
@@ -217,91 +71,63 @@
   .btn-admin-locked { background: #047857; color: #fff; }
   .btn-super-admin { background: #d97706; color: #fff; font-weight: 800; border: 1.5px solid #b45309; }
 
-  .staff-controls {
+  .home-options-strip {
     display: flex;
     flex-wrap: wrap;
-    gap: 12px;
-    align-items: center;
-    padding-top: 10px;
-    border-top: 1px dashed #cbd5e1;
-    font-size: 13px;
-  }
-  .staff-controls input, .staff-controls select {
-    padding: 6px 10px;
-    border: 1px solid #94a3b8;
-    border-radius: 5px;
-    font-size: 12px;
-  }
-  .control-group {
-    display: flex;
-    align-items: center;
     gap: 6px;
+    align-items: center;
+    background: #f8fafc;
+    border: 1px dashed #94a3b8;
+    border-radius: 6px;
+    padding: 7px 10px;
+    margin-bottom: 10px;
+    font-size: 11.5px;
   }
+  .opt-chip {
+    background: #e2e8f0;
+    color: #0f172a;
+    padding: 2px 8px;
+    border-radius: 999px;
+    font-weight: 700;
+  }
+  .opt-chip.req-unlock { background: #fef3c7; color: #92400e; }
+
+  .staff-controls { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; padding-top: 10px; border-top: 1px dashed #cbd5e1; font-size: 13px; }
+  .staff-controls input, .staff-controls select { padding: 6px 10px; border: 1px solid #94a3b8; border-radius: 5px; font-size: 12px; }
+  .control-group { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
 
   .admin-only-elem { display: none !important; }
   body.unlocked-mode .admin-only-elem { display: inline-flex !important; }
   .super-admin-only { display: none !important; }
   body.super-admin-mode .super-admin-only { display: inline-flex !important; }
 
-  #rosterLockedNotice {
-    background: rgba(255, 255, 255, 0.94);
-    backdrop-filter: blur(12px);
-    border: 2px solid rgba(14, 165, 233, 0.4);
-    border-radius: 14px;
-    padding: 55px 24px;
-    text-align: center;
-    margin: 20px auto;
-    max-width: 680px;
-    box-shadow: 0 20px 45px rgba(0, 0, 0, 0.35);
+  #rosterLockedNotice { background: rgba(255, 255, 255, 0.94); backdrop-filter: blur(12px); border: 2px solid rgba(14, 165, 233, 0.4); border-radius: 14px; padding: 38px 24px; text-align: center; margin: 16px auto; max-width: 760px; box-shadow: 0 20px 45px rgba(0, 0, 0, 0.35); }
+  .lock-options-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 10px;
+    margin: 18px 0 22px 0;
+    text-align: left;
   }
+  .lock-opt-card {
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    padding: 10px 12px;
+    font-size: 12px;
+    color: #334155;
+  }
+  .lock-opt-card b { color: #0b62a4; display: block; margin-bottom: 3px; }
 
-  .roster-sheet {
-    display: none;
-    background: #ffffff;
-    padding: 8px 10px;
-    border: 1px solid #94a3b8;
-    box-shadow: 0 4px 12px rgba(0,0,0,0.06);
-    width: 100%;
-    margin: 0 auto;
-    overflow-x: auto;
-  }
+  .roster-sheet { display: none; background: #ffffff; padding: 8px 10px; border: 1px solid #94a3b8; box-shadow: 0 4px 12px rgba(0,0,0,0.06); width: 100%; margin: 0 auto; overflow-x: auto; }
 
-  .header-card {
-    border: 2px solid #0b62a4;
-    padding: 6px 10px;
-    background: #eef6fc;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 4px;
-  }
-  .editable-hospital-name {
-    font-size: 14px;
-    font-weight: 800;
-    color: #0b62a4;
-    outline: none;
-    border: 1px dashed transparent;
-    padding: 2px 4px;
-    border-radius: 4px;
-    text-transform: uppercase;
-  }
+  .header-card { border: 2px solid #0b62a4; padding: 6px 10px; background: #eef6fc; display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px; }
+  .editable-hospital-name { font-size: 14px; font-weight: 800; color: #0b62a4; outline: none; border: 1px dashed transparent; padding: 2px 4px; border-radius: 4px; text-transform: uppercase; }
   .sub-header-title { font-size: 10px; font-weight: 700; color: #334155; margin-top: 2px; }
   .header-info-right { text-align: right; font-size: 9.5px; font-weight: 700; color: #1e293b; line-height: 1.35; }
 
-  table.roster-grid {
-    width: 100%;
-    border-collapse: collapse;
-    text-align: center;
-    font-size: 7.5px;
-    margin-bottom: 3px;
-    table-layout: fixed;
-  }
-  table.roster-grid th, table.roster-grid td {
-    border: 1px solid #7ea8c9;
-    padding: 0;
-    height: 17px;
-    vertical-align: middle;
-  }
+  table.roster-grid { width: 100%; border-collapse: collapse; text-align: center; font-size: 7.5px; margin-bottom: 3px; table-layout: fixed; }
+  table.roster-grid th, table.roster-grid td { border: 1px solid #7ea8c9; padding: 0; height: 17px; vertical-align: middle; }
   table.roster-grid th { background: #d8e8f5; color: #0b62a4; font-weight: 700; }
   th.sun-header { background: #d92525 !important; color: #ffffff !important; }
 
@@ -309,18 +135,7 @@
   .opd-banner { background: #166534; }
   .ipd-banner { background: #0b62a4; }
 
-  .duty-cell-input {
-    width: 100%; 
-    height: 100%; 
-    border: none; 
-    outline: none; 
-    background: transparent;
-    text-align: center; 
-    font-weight: 700; 
-    font-size: 7.5px; 
-    cursor: text; 
-    text-transform: uppercase;
-  }
+  .duty-cell-input { width: 100%; height: 100%; border: none; outline: none; background: transparent; text-align: center; font-weight: 700; font-size: 7.5px; cursor: text; text-transform: uppercase; }
   .duty-cell-input:focus { background: #ffffff !important; box-shadow: inset 0 0 0 1.5px #0284c7; }
 
   .staff-name-col { text-align: left; padding-left: 5px !important; }
@@ -339,26 +154,15 @@
   .tot-hl-cell { background: #ffedd5; font-weight: 800; color: #9a3412; }
   .tot-work-cell { background: #e0f2fe; font-weight: 800; color: #0369a1; }
 
-  .total-edit-input {
-    width: 100%; height: 100%; border: none; outline: none;
-    background: transparent; text-align: center; font-weight: 800;
-    font-size: 7.5px; cursor: text; color: inherit;
-  }
+  .total-edit-input { width: 100%; height: 100%; border: none; outline: none; background: transparent; text-align: center; font-weight: 800; font-size: 7.5px; cursor: text; color: inherit; }
   .total-edit-input:focus { background: #ffffff !important; box-shadow: inset 0 0 0 1.5px #0284c7; color: #0f172a; }
 
-  .footer-legend-box {
-    margin-top: 4px; border: 1px solid #7ea8c9; padding: 5px 8px;
-    display: flex; justify-content: space-between; align-items: flex-end; background: #f8fafc; font-size: 8px;
-    break-inside: avoid; page-break-inside: avoid;
-  }
+  .footer-legend-box { margin-top: 4px; border: 1px solid #7ea8c9; padding: 5px 8px; display: flex; justify-content: space-between; align-items: flex-end; background: #f8fafc; font-size: 8px; break-inside: avoid; page-break-inside: avoid; }
   .timing-pill { display: inline-block; background: #f1f5f9; padding: 1.5px 5px; border-radius: 4px; margin: 1px 2px; border: 1px solid #cbd5e1; }
   .legend-tag { display: inline-block; padding: 1.5px 5px; margin-right: 3px; border-radius: 3px; font-weight: 700; }
   .auth-signatures { display: flex; justify-content: space-around; width: 38%; text-align: center; font-weight: 700; }
 
-  .note-container {
-    margin-top: 4px; border: 1.5px solid #d92525; padding: 5px 8px; background: #fff8f8;
-    font-size: 8.5px; line-height: 1.35; color: #1e293b; break-inside: avoid; page-break-inside: avoid;
-  }
+  .note-container { margin-top: 4px; border: 1.5px solid #d92525; padding: 5px 8px; background: #fff8f8; font-size: 8.5px; line-height: 1.35; color: #1e293b; break-inside: avoid; page-break-inside: avoid; }
   .note-container b { color: #b91c1c; }
 
   .pw-table { width: 100%; border-collapse: collapse; margin-top: 14px; font-size: 13px; text-align: left; }
@@ -367,12 +171,32 @@
   .pw-code { font-family: monospace; font-weight: 800; color: #b91c1c; background: #fee2e2; padding: 2px 6px; border-radius: 4px; }
 
   @media print {
-    .control-panel, #statusToast, .modal-overlay, .hospital-bar, #rosterLockedNotice { display: none !important; }
-    body { padding: 0; background: #ffffff; }
-    .roster-sheet { border: none; box-shadow: none; padding: 0; width: 100%; display: block !important; overflow: visible !important; }
-    table.roster-grid th, table.roster-grid td { height: 15px; font-size: 7px; }
-    .footer-legend-box, .note-container { break-inside: avoid; page-break-inside: avoid; }
-    @page { size: A4 landscape; margin: 3.5mm; }
+    @page { size: A4 landscape; margin: 4mm; }
+    * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+    html, body { width: 100%; height: auto; margin: 0 !important; padding: 0 !important; background: #ffffff !important; }
+    .control-panel, #statusToast, .modal-overlay, .hospital-bar, #rosterLockedNotice, #ownerWelcomeModal { display: none !important; }
+    body:not(.unlocked-mode) .roster-sheet { display: none !important; }
+    body.unlocked-mode .roster-sheet {
+      display: block !important;
+      width: 100% !important;
+      max-width: 100% !important;
+      margin: 0 !important;
+      padding: 4px 6px !important;
+      border: 1.5px solid #0b62a4 !important;
+      box-shadow: none !important;
+      overflow: visible !important;
+    }
+    .header-card { padding: 4px 8px; margin-bottom: 3px; }
+    .editable-hospital-name { font-size: 12.5px; }
+    .sub-header-title { font-size: 9px; }
+    .header-info-right { font-size: 8.5px; }
+    table.roster-grid { width: 100% !important; font-size: 6.8px; margin-bottom: 2px; }
+    table.roster-grid th, table.roster-grid td { height: 14.5px; font-size: 6.8px; }
+    .duty-cell-input, .total-edit-input { font-size: 6.8px; }
+    .staff-name-input { font-size: 7.2px; }
+    .dept-banner { font-size: 8.5px; padding: 2px 6px !important; }
+    .footer-legend-box { margin-top: 3px; padding: 4px 6px; font-size: 7.2px; break-inside: avoid; page-break-inside: avoid; }
+    .note-container { margin-top: 3px; padding: 4px 6px; font-size: 7.5px; line-height: 1.25; break-inside: avoid; page-break-inside: avoid; }
   }
 </style>
 </head>
@@ -380,7 +204,6 @@
 
 <div id="statusToast"></div>
 
-<!-- 👑 WELCOME OWNER ANIMATION MODAL -->
 <div id="ownerWelcomeModal">
   <div class="welcome-card">
     <div style="font-size: 50px; margin-bottom: 10px;">👑</div>
@@ -394,27 +217,19 @@
   </div>
 </div>
 
-<!-- SECURE PASSWORD INPUT MODAL -->
 <div id="securePasswordModal" class="modal-overlay">
   <div class="modal-box" style="max-width: 420px; text-align: left;">
     <div style="text-align: center; font-size: 28px; margin-bottom: 4px;" id="secModalIcon">🔐</div>
     <h3 style="margin: 0 0 6px 0; color: #0b62a4; font-size: 16px; text-align: center;" id="secModalTitle">सुरक्षा प्रमाणीकरण</h3>
     <p style="font-size: 12.5px; color: #475569; margin: 4px 0 14px 0; text-align: center;" id="secModalMsg">पासवर्ड दर्ज करें:</p>
-    
     <div style="position: relative; margin-bottom: 8px;">
-      <input type="password" id="secModalInput" placeholder="Enter Password" 
-        style="width: 100%; padding: 10px 42px 10px 12px; border: 1.5px solid #0284c7; border-radius: 6px; font-size: 14px; outline: none; font-weight: 700;">
-      <button type="button" id="secModalEyeBtn" onclick="togglePasswordVisibility()" 
-        style="position: absolute; right: 6px; top: 50%; transform: translateY(-50%); background: transparent; border: none; font-size: 16px; cursor: pointer; padding: 4px 6px; color: #64748b;" title="Show/Hide">
-        👁
-      </button>
+      <input type="password" id="secModalInput" placeholder="Enter Password" style="width: 100%; padding: 10px 42px 10px 12px; border: 1.5px solid #0284c7; border-radius: 6px; font-size: 14px; outline: none; font-weight: 700;">
+      <button type="button" id="secModalEyeBtn" onclick="togglePasswordVisibility()" style="position: absolute; right: 6px; top: 50%; transform: translateY(-50%); background: transparent; border: none; font-size: 16px; cursor: pointer; padding: 4px 6px; color: #64748b;" title="Show/Hide">👁</button>
     </div>
-
     <div style="display: flex; align-items: center; gap: 6px; margin-bottom: 16px; font-size: 12px; color: #64748b;">
       <input type="checkbox" id="secModalCheckbox" onchange="togglePasswordVisibilityFromCheck(this)">
       <label for="secModalCheckbox" style="cursor: pointer;">पासवर्ड दिखाएं (Show Password)</label>
     </div>
-
     <div style="display: flex; justify-content: flex-end; gap: 8px;">
       <button class="btn-reset" type="button" onclick="cancelSecurePasswordModal()" style="padding: 8px 14px;">रद्द करें</button>
       <button class="btn-save" type="button" onclick="submitSecurePasswordModal()" style="padding: 8px 16px; background: #0b62a4;">प्रमाणित करें</button>
@@ -422,14 +237,11 @@
   </div>
 </div>
 
-<!-- MASTER VAULT MODAL -->
 <div id="pwVaultModal" class="modal-overlay">
   <div class="modal-box" style="max-width: 680px;">
     <div style="font-size: 30px; margin-bottom: 6px;">🛡️</div>
     <h3 style="margin: 0; color: #b45309; font-size: 17px;">Admin Master Privacy Vault</h3>
-    <p style="font-size: 12px; color: #64748b; margin: 6px 0 14px 0;">
-      यहाँ से आप सभी अस्पतालों के पासवर्ड देख और बदल सकते हैं।
-    </p>
+    <p style="font-size: 12px; color: #64748b; margin: 6px 0 14px 0;">यहाँ से आप सभी अस्पतालों के पासवर्ड देख और बदल सकते हैं।</p>
     <div style="max-height: 320px; overflow-y: auto;">
       <table class="pw-table">
         <thead>
@@ -449,7 +261,6 @@
   </div>
 </div>
 
-<!-- CONTROL PANEL -->
 <div class="control-panel">
   <div class="panel-header">
     <div class="app-title">
@@ -458,16 +269,14 @@
         <span class="sync-dot" id="syncStatusDot"></span>
         <span id="syncStatusText">Connecting Cloud...</span>
       </span>
-      <span class="admin-badge admin-locked" id="adminBadge" onclick="triggerLoginOrUnlock()">
-        🔒 Roster Locked (क्लिक करके पासवर्ड डालें)
-      </span>
+      <span class="admin-badge admin-locked" id="adminBadge" onclick="triggerLoginOrUnlock()">🔒 Roster Locked (क्लिक करके पासवर्ड डालें)</span>
     </div>
     <div class="action-buttons">
-      <button class="btn-pdf" onclick="safeExecute(downloadPdfDirect)">📄 Download PDF</button>
-      <button class="btn-print" onclick="window.print()">🖨️ Print Sheet</button>
-      <button class="btn-whatsapp" onclick="safeExecute(shareToWhatsApp)">📲 WhatsApp Share</button>
-      <button class="btn-excel" onclick="safeExecute(exportDutyRosterToExcel)">📊 Export to Excel (.xlsx)</button>
-      <button class="btn-save" onclick="safeExecute(manualSave)">💾 Save Data</button>
+      <button class="btn-pdf admin-only-elem" onclick="safeExecute(downloadPdfDirect)">📄 Download PDF</button>
+      <button class="btn-print admin-only-elem" onclick="safeExecute(printRosterA4)">🖨️ Print Sheet</button>
+      <button class="btn-whatsapp admin-only-elem" onclick="safeExecute(shareToWhatsApp)">📲 WhatsApp Share</button>
+      <button class="btn-excel admin-only-elem" onclick="safeExecute(exportDutyRosterToExcel)">📊 Export to Excel (.xlsx)</button>
+      <button class="btn-save admin-only-elem" onclick="safeExecute(manualSave)">💾 Save Data</button>
       <button class="btn-admin" id="btnAdminToggle" onclick="triggerLoginOrUnlock()">🔐 Unlock Roster</button>
       <button class="btn-super-admin super-admin-only" onclick="openPasswordVault()">🛡 Admin Master Vault</button>
       <button class="btn-backup admin-only-elem" onclick="safeExecute(downloadJsonBackup)">💾 Backup (.json)</button>
@@ -475,7 +284,15 @@
     </div>
   </div>
 
-  <!-- HOSPITAL SELECTOR & CREATOR ON HOME SCREEN -->
+  <!-- HOME SCREEN OPTIONS OVERVIEW -->
+  <div class="home-options-strip">
+    <b>Available Options:</b>
+    <span class="opt-chip">Hospital Switch</span>
+    <span class="opt-chip">Create New Hospital</span>
+    <span class="opt-chip">Month &amp; Unlimited Year</span>
+    <span class="opt-chip req-unlock">Unlock Required: Print, PDF, Excel, WhatsApp, Save, OPD/IPD Staff, Signatures, Vault</span>
+  </div>
+
   <div class="hospital-bar">
     <b>🏥 Active Hospital:</b>
     <select id="hospitalSelector" onchange="switchHospitalWithAuth(this.value)"></select>
@@ -494,10 +311,10 @@
       </select>
       <b>Year:</b>
       <select id="yearSelect" onchange="safeExecute(onDateConfigChange)"></select>
+      <input type="number" id="customYearInput" placeholder="Any Year (e.g. 2050)" style="width: 120px;" min="1" max="9999" onchange="safeExecute(onCustomYearChange, this.value)">
     </div>
   </div>
 
-  <!-- 🟢 OPD DEPARTMENT CONTROLS -->
   <div class="staff-controls admin-only-elem" style="margin-top: 10px; border-top: 1px dashed #cbd5e1; background: #f0fdf4; padding: 8px 10px; border-radius: 6px;">
     <b style="color: #166534;">🌿 OPD Department:</b>
     <input type="text" id="inputOpdName" placeholder="OPD Staff Name" style="width: 150px;">
@@ -507,7 +324,6 @@
     <button class="btn-del-action" onclick="safeExecute(deleteSelectedOpdEmployee)">🗑️ Delete OPD Name</button>
   </div>
 
-  <!-- 🔵 IPD DEPARTMENT CONTROLS -->
   <div class="staff-controls admin-only-elem" style="margin-top: 8px; background: #e0f2fe; padding: 8px 10px; border-radius: 6px;">
     <b style="color: #0b62a4;">🏥 IPD Department:</b>
     <input type="text" id="inputIpdName" placeholder="IPD Staff Name" style="width: 150px;">
@@ -517,7 +333,6 @@
     <button class="btn-del-action" onclick="safeExecute(deleteSelectedIpdEmployee)">🗑️ Delete IPD Name</button>
   </div>
 
-  <!-- ✍️ SIGNATURE CONTROLS -->
   <div class="staff-controls admin-only-elem" style="margin-top: 10px; border-top: 1px dashed #cbd5e1;">
     <b>Signature Names:</b>
     <input type="text" id="inputPreparedBy" placeholder="Prepared By" style="width: 150px;" oninput="updateSignaturesFromPanel()">
@@ -526,19 +341,20 @@
   </div>
 </div>
 
-<!-- ROSTER LOCKED NOTICE -->
 <div id="rosterLockedNotice">
   <div style="font-size: 44px; margin-bottom: 8px;">🔒</div>
   <h2 style="color: #0b62a4; margin: 0 0 8px 0; font-size: 19px;">ड्यूटी रोस्टर पूरी तरह सुरक्षित व लॉक है</h2>
-  <p style="color: #64748b; font-size: 13.5px; margin: 0 auto 20px auto; max-width: 500px; line-height: 1.5;">
-    इस अस्पताल की ड्यूटी देखने और भरने के लिए पासवर्ड दर्ज करें।
+  <p style="color: #64748b; font-size: 13.5px; margin: 0 auto 12px auto; max-width: 560px; line-height: 1.5;">
+    इस अस्पताल की ड्यूटी देखने, भरने और प्रिंट करने के लिए पासवर्ड दर्ज करें।
   </p>
-  <button class="btn-admin" style="padding: 10px 22px; font-size: 14px;" onclick="triggerLoginOrUnlock()">
-    🔐 पासवर्ड दर्ज करके रोस्टर खोलें
-  </button>
+  <div class="lock-options-grid">
+    <div class="lock-opt-card"><b>1. Roster &amp; Shifts</b>OPD/IPD duty cells, editable DUTY/L/OFF/H.L/WORK, auto Reg. GH</div>
+    <div class="lock-opt-card"><b>2. Export &amp; Print</b>A4 Landscape Print, PDF Download, Excel (.xlsx), WhatsApp Share</div>
+    <div class="lock-opt-card"><b>3. Admin &amp; Cloud</b>Staff add/delete, signatures, JSON backup, Master Vault</div>
+  </div>
+  <button class="btn-admin" style="padding: 10px 22px; font-size: 14px;" onclick="triggerLoginOrUnlock()">🔐 पासवर्ड दर्ज करके रोस्टर खोलें</button>
 </div>
 
-<!-- ROSTER SHEET -->
 <div class="roster-sheet" id="printArea">
   <div class="header-card">
     <div>
@@ -582,9 +398,7 @@
   </div>
 
   <div class="note-container">
-    <b>NOTE / सूचना:</b> नोट: सभी कर्मचारी अपनी निर्धारित शिफ्ट पर समय से उपस्थित हों और बिना पूर्व सूचना व अनुमति के ड्यूटी न बदलें; किसी भी फेरबदल या छुट्टी के लिए इंचार्ज को पहले सूचित करें।
-
-All staff must report on time for their assigned shifts and must not swap duties without prior notice and approval; inform the incharge in advance for any change or leave.
+    <b>NOTICE / सूचना:</b> सभी कर्मचारी अपनी निर्धारित शिफ्ट पर समय से उपस्थित हों और बिना पूर्व सूचना व अनुमति के ड्यूटी न बदलें; किसी भी फेरबदल या छुट्टी के लिए इंचार्ज को पहले सूचित करें। All staff must report on time for their assigned shifts and must not swap duties without prior notice and approval; inform the incharge in advance for any change or leave.
   </div>
 </div>
 
@@ -625,7 +439,26 @@ document.onkeydown = function(e) {
   if (e.keyCode === 123) return false;
   if (e.ctrlKey && e.shiftKey && (e.keyCode === 73 || e.keyCode === 74 || e.keyCode === 67)) return false;
   if (e.ctrlKey && (e.keyCode === 85 || e.keyCode === 83)) return false;
+  if ((e.ctrlKey || e.metaKey) && e.keyCode === 80) {
+    e.preventDefault();
+    printRosterA4();
+    return false;
+  }
 };
+
+window.addEventListener("beforeprint", () => {
+  if (!isUnlocked) {
+    alert("⚠️ पहले रोस्टर अनलॉक करें! लॉक स्थिति में प्रिंट नहीं किया जा सकता।");
+  }
+});
+
+function printRosterA4() {
+  if (!isUnlocked) {
+    alert("⚠️ पहले रोस्टर अनलॉक करें! लॉक स्थिति में प्रिंट नहीं किया जा सकता।");
+    return;
+  }
+  window.print();
+}
 
 const FIREBASE_DB_URL = "https://tibbia-hospital-roster-default-rtdb.firebaseio.com/";
 
@@ -637,7 +470,7 @@ try {
   console.warn("Firebase Init fallback:", e);
 }
 
-const STORAGE_KEY = "hospital_multicenter_roster_clean_v41";
+const STORAGE_KEY = "hospital_multicenter_roster_clean_v45";
 const MONTH_NAMES = ["JANUARY", "FEBRUARY", "MARCH", "APRIL", "MAY", "JUNE", "JULY", "AUGUST", "SEPTEMBER", "OCTOBER", "NOVEMBER", "DECEMBER"];
 const DAYS_OF_WEEK = ["SUN", "MON", "TUE", "WED", "THU", "FRI", "SAT"];
 
@@ -1042,11 +875,18 @@ async function promptAddNewHospital() {
   const cleanPass = enteredPass.trim();
   const masterKey = await getActiveMasterKey();
   const newId = "hosp_" + Date.now();
-  multiHospitalMaster.hospitals[newId] = createBlankHospitalRoster(cleanTitle, await computeSaltedHash(cleanPass), encryptToken(cleanPass, masterKey));
+  multiHospitalMaster.hospitals[newId] = createBlankHospitalRoster(
+    cleanTitle,
+    await computeSaltedHash(cleanPass),
+    encryptToken(cleanPass, masterKey)
+  );
   multiHospitalMaster.activeHospitalId = newId;
-  isUnlocked = true;
-  refreshHospitalUI(); saveDatabase(false);
-  alert(`✅ नया खाली अस्पताल "${cleanTitle}" बन गया है!\nपासवर्ड: ${cleanPass}`);
+  if (!isSuperAdmin) {
+    isUnlocked = false;
+  }
+  refreshHospitalUI();
+  persistMasterData(false);
+  alert(`✅ नया खाली अस्पताल "${cleanTitle}" बन गया है!\nइसे खोलने के लिए इसी अस्पताल का पासवर्ड दर्ज करें।`);
 }
 
 function addEmployee(dept) {
@@ -1135,8 +975,7 @@ function initRealtimeSync() {
   });
 }
 
-function saveDatabase(showAlertPopup = true) {
-  if (!isUnlocked) { alert("⚠️ पहले रोस्टर अनलॉक करें!"); return; }
+function persistMasterData(showAlertPopup = true) {
   isLocalEditing = true;
   localStorage.setItem(STORAGE_KEY, JSON.stringify(multiHospitalMaster));
   hasUnsavedChanges = false;
@@ -1151,6 +990,11 @@ function saveDatabase(showAlertPopup = true) {
   } else {
     isLocalEditing = false;
   }
+}
+
+function saveDatabase(showAlertPopup = true) {
+  if (!isUnlocked) { alert("⚠️ पहले रोस्टर अनलॉक करें!"); return; }
+  persistMasterData(showAlertPopup);
 }
 
 function loadSavedDatabase() {
@@ -1171,7 +1015,6 @@ function loadSavedDatabase() {
 function populateHospitalDropdown() {
   const sel = document.getElementById("hospitalSelector");
   if (!sel) return;
-  const currentSelected = sel.value;
   sel.innerHTML = "";
   Object.keys(multiHospitalMaster.hospitals).forEach(hId => {
     const opt = document.createElement("option");
@@ -1180,10 +1023,6 @@ function populateHospitalDropdown() {
     if (hId === multiHospitalMaster.activeHospitalId) opt.selected = true;
     sel.appendChild(opt);
   });
-  if (currentSelected && multiHospitalMaster.hospitals[currentSelected]) {
-    sel.value = currentSelected;
-    multiHospitalMaster.activeHospitalId = currentSelected;
-  }
 }
 
 async function deleteCurrentHospital() {
@@ -1201,13 +1040,23 @@ async function deleteCurrentHospital() {
     const deletingId = multiHospitalMaster.activeHospitalId;
     delete multiHospitalMaster.hospitals[deletingId];
     multiHospitalMaster.activeHospitalId = Object.keys(multiHospitalMaster.hospitals)[0];
+
+    if (!isSuperAdmin) {
+      isUnlocked = false;
+    }
+
+    isLocalEditing = true;
     localStorage.setItem(STORAGE_KEY, JSON.stringify(multiHospitalMaster));
     if (firebaseDb) {
       firebaseDb.ref(`multi_hospital_rosters/hospitals/${deletingId}`).remove();
-      firebaseDb.ref("multi_hospital_rosters").set(multiHospitalMaster);
+      firebaseDb.ref("multi_hospital_rosters").set(multiHospitalMaster).finally(() => {
+        isLocalEditing = false;
+      });
+    } else {
+      isLocalEditing = false;
     }
     refreshHospitalUI();
-    alert("🗑 अस्पताल हटा दिया गया!");
+    alert("🗑 अस्पताल हटा दिया गया! अगले अस्पताल के लिए उसका पासवर्ड दर्ज करें।");
   }
 }
 
@@ -1272,24 +1121,55 @@ function resetCurrentHospitalRoster() {
   }
 }
 
+function ensureYearOption(year) {
+  const ySelect = document.getElementById("yearSelect");
+  if (!ySelect) return;
+  if (!Array.from(ySelect.options).some(opt => parseInt(opt.value, 10) === year)) {
+    const opt = document.createElement("option");
+    opt.value = year;
+    opt.text = year;
+    ySelect.appendChild(opt);
+    const sorted = Array.from(ySelect.options).sort((a, b) => parseInt(a.value, 10) - parseInt(b.value, 10));
+    ySelect.innerHTML = "";
+    sorted.forEach(o => ySelect.appendChild(o));
+  }
+}
+
 function populateYearSelect() {
   const ySelect = document.getElementById("yearSelect");
   if (!ySelect) return;
   ySelect.innerHTML = "";
-  for (let y = 2024; y <= 2035; y++) {
+  for (let y = 1950; y <= 2099; y++) {
     const opt = document.createElement("option");
     opt.value = y; opt.text = y;
     if (y === currentYear) opt.selected = true;
     ySelect.appendChild(opt);
   }
+  ensureYearOption(currentYear);
+  ySelect.value = currentYear;
+  const customYearInput = document.getElementById("customYearInput");
+  if (customYearInput) customYearInput.value = currentYear;
   document.getElementById("monthSelect").value = currentMonth;
+}
+
+function onCustomYearChange(rawYear) {
+  const parsed = parseInt(String(rawYear).trim(), 10);
+  if (Number.isNaN(parsed) || parsed < 1 || parsed > 9999) return;
+  currentYear = parsed;
+  ensureYearOption(currentYear);
+  document.getElementById("yearSelect").value = currentYear;
+  ensureMonthData(currentYear, currentMonth);
+  renderRosterView();
+  applySecurityUI();
 }
 
 function getDaysInMonth(year, month) { return new Date(year, month + 1, 0).getDate(); }
 
 function onDateConfigChange() {
-  currentMonth = parseInt(document.getElementById("monthSelect").value);
-  currentYear = parseInt(document.getElementById("yearSelect").value);
+  currentMonth = parseInt(document.getElementById("monthSelect").value, 10);
+  currentYear = parseInt(document.getElementById("yearSelect").value, 10);
+  const customYearInput = document.getElementById("customYearInput");
+  if (customYearInput) customYearInput.value = currentYear;
   ensureMonthData(currentYear, currentMonth);
   renderRosterView();
   applySecurityUI();
