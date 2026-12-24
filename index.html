@@ -83,13 +83,7 @@
     margin-bottom: 10px;
     font-size: 11.5px;
   }
-  .opt-chip {
-    background: #e2e8f0;
-    color: #0f172a;
-    padding: 2px 8px;
-    border-radius: 999px;
-    font-weight: 700;
-  }
+  .opt-chip { background: #e2e8f0; color: #0f172a; padding: 2px 8px; border-radius: 999px; font-weight: 700; }
   .opt-chip.req-unlock { background: #fef3c7; color: #92400e; }
 
   .staff-controls { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; padding-top: 10px; border-top: 1px dashed #cbd5e1; font-size: 13px; }
@@ -102,21 +96,8 @@
   body.super-admin-mode .super-admin-only { display: inline-flex !important; }
 
   #rosterLockedNotice { background: rgba(255, 255, 255, 0.94); backdrop-filter: blur(12px); border: 2px solid rgba(14, 165, 233, 0.4); border-radius: 14px; padding: 38px 24px; text-align: center; margin: 16px auto; max-width: 760px; box-shadow: 0 20px 45px rgba(0, 0, 0, 0.35); }
-  .lock-options-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-    gap: 10px;
-    margin: 18px 0 22px 0;
-    text-align: left;
-  }
-  .lock-opt-card {
-    background: #f8fafc;
-    border: 1px solid #cbd5e1;
-    border-radius: 8px;
-    padding: 10px 12px;
-    font-size: 12px;
-    color: #334155;
-  }
+  .lock-options-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px; margin: 18px 0 22px 0; text-align: left; }
+  .lock-opt-card { background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 8px; padding: 10px 12px; font-size: 12px; color: #334155; }
   .lock-opt-card b { color: #0b62a4; display: block; margin-bottom: 3px; }
 
   .roster-sheet { display: none; background: #ffffff; padding: 8px 10px; border: 1px solid #94a3b8; box-shadow: 0 4px 12px rgba(0,0,0,0.06); width: 100%; margin: 0 auto; overflow-x: auto; }
@@ -284,7 +265,6 @@
     </div>
   </div>
 
-  <!-- HOME SCREEN OPTIONS OVERVIEW -->
   <div class="home-options-strip">
     <b>Available Options:</b>
     <span class="opt-chip">Hospital Switch</span>
@@ -470,7 +450,7 @@ try {
   console.warn("Firebase Init fallback:", e);
 }
 
-const STORAGE_KEY = "hospital_multicenter_roster_clean_v45";
+const STORAGE_KEY = "hospital_multicenter_roster_clean_v47";
 const MONTH_NAMES = ["JANUARY", "FEBRUARY", "MARCH", "APRIL", "MAY", "JUNE", "JULY", "AUGUST", "SEPTEMBER", "OCTOBER", "NOVEMBER", "DECEMBER"];
 const DAYS_OF_WEEK = ["SUN", "MON", "TUE", "WED", "THU", "FRI", "SAT"];
 
@@ -583,10 +563,10 @@ function ensureMonthData(year, month) {
   });
 
   mData.opdStaff.forEach(empName => {
-    if (!mData.opd[empName]) mData.opd[empName] = Array(31).fill("");
+    if (!Array.isArray(mData.opd[empName])) mData.opd[empName] = Array(31).fill("");
   });
   mData.ipdStaff.forEach(empName => {
-    if (!mData.ipd[empName]) mData.ipd[empName] = Array(31).fill("");
+    if (!Array.isArray(mData.ipd[empName])) mData.ipd[empName] = Array(31).fill("");
   });
 }
 
@@ -1210,7 +1190,8 @@ function generateHeaderRowHtml(numDays) {
 
 function parseDutyCode(code) {
   if (!code) return { duty: 0, gh: 0, leave: 0, off: 0, hl: 0, work: 0, cls: "" };
-  const str = code.trim().toUpperCase();
+  const str = String(code).trim().toUpperCase();
+  if (!str) return { duty: 0, gh: 0, leave: 0, off: 0, hl: 0, work: 0, cls: "" };
   if (str.includes("+") || ["MN", "NM", "NE", "EN", "ME", "EM"].includes(str)) return { duty: 2, gh: 0, leave: 0, off: 0, hl: 0, work: 2, cls: "color-double" };
   if (str === "GH" || str === "GHD") return { duty: 1, gh: 1, leave: 0, off: 0, hl: 0, work: 1, cls: "color-gh" };
   if (str === "OFF" || str === "WO" || str === "W/O") return { duty: 0, gh: 0, leave: 0, off: 1, hl: 0, work: 0, cls: "color-off" };
@@ -1251,47 +1232,66 @@ function buildStaffRow(dept, idx, staffName, dutiesArr, numDays) {
   for (let d = 0; d < numDays; d++) {
     const val = dutiesArr[d] || "";
     const res = parseDutyCode(val);
-    row += `<td class="${res.cls}"><input type="text" class="duty-cell-input" value="${val}" ${ro} oninput="onDutyInput(this, '${dept}', '${staffName}', ${d})" onblur="recomputeTotals(${numDays})"></td>`;
+    row += `<td class="${res.cls}"><input type="text" class="duty-cell-input" value="${val}" ${ro} data-dept="${dept}" data-idx="${idx}" data-day="${d}" oninput="onDutyInput(this, '${dept}', ${idx}, ${d})" onblur="recomputeTotals(${numDays})"></td>`;
   }
   row += `
-    <td class="tot-duty-cell"><input type="text" id="${dept}_tot_duty_${idx}" class="total-edit-input" value="0" ${ro} onchange="onManualTotalEdit('${dept}', '${staffName}', 'duty', this.value)"></td>
+    <td class="tot-duty-cell"><input type="text" id="${dept}_tot_duty_${idx}" class="total-edit-input" value="0" ${ro} oninput="onManualTotalEdit('${dept}', ${idx}, 'duty', this.value)" onchange="onManualTotalEdit('${dept}', ${idx}, 'duty', this.value)"></td>
     <td id="${dept}_tot_gh_${idx}" class="tot-gh-cell">0</td>
-    <td class="tot-l-cell"><input type="text" id="${dept}_tot_l_${idx}" class="total-edit-input" value="0" ${ro} onchange="onManualTotalEdit('${dept}', '${staffName}', 'leave', this.value)"></td>
-    <td class="tot-off-cell"><input type="text" id="${dept}_tot_off_${idx}" class="total-edit-input" value="0" ${ro} onchange="onManualTotalEdit('${dept}', '${staffName}', 'off', this.value)"></td>
-    <td class="tot-hl-cell"><input type="text" id="${dept}_tot_hl_${idx}" class="total-edit-input" value="0" ${ro} onchange="onManualTotalEdit('${dept}', '${staffName}', 'hl', this.value)"></td>
-    <td class="tot-work-cell"><input type="text" id="${dept}_tot_work_${idx}" class="total-edit-input" value="0" ${ro} onchange="onManualTotalEdit('${dept}', '${staffName}', 'work', this.value)"></td>
+    <td class="tot-l-cell"><input type="text" id="${dept}_tot_l_${idx}" class="total-edit-input" value="0" ${ro} oninput="onManualTotalEdit('${dept}', ${idx}, 'leave', this.value)" onchange="onManualTotalEdit('${dept}', ${idx}, 'leave', this.value)"></td>
+    <td class="tot-off-cell"><input type="text" id="${dept}_tot_off_${idx}" class="total-edit-input" value="0" ${ro} oninput="onManualTotalEdit('${dept}', ${idx}, 'off', this.value)" onchange="onManualTotalEdit('${dept}', ${idx}, 'off', this.value)"></td>
+    <td class="tot-hl-cell"><input type="text" id="${dept}_tot_hl_${idx}" class="total-edit-input" value="0" ${ro} oninput="onManualTotalEdit('${dept}', ${idx}, 'hl', this.value)" onchange="onManualTotalEdit('${dept}', ${idx}, 'hl', this.value)"></td>
+    <td class="tot-work-cell"><input type="text" id="${dept}_tot_work_${idx}" class="total-edit-input" value="0" ${ro} oninput="onManualTotalEdit('${dept}', ${idx}, 'work', this.value)" onchange="onManualTotalEdit('${dept}', ${idx}, 'work', this.value)"></td>
   </tr>`;
   return row;
 }
 
-function onDutyInput(elem, dept, staffName, dayIdx) {
+function onDutyInput(elem, dept, idx, dayIdx) {
   if (!isUnlocked) return;
   isLocalEditing = true;
-  const upperVal = elem.value.toUpperCase();
+  ensureMonthData(currentYear, currentMonth);
   const mData = getActiveHospitalData().monthlyDuties[getMonthKey(currentYear, currentMonth)];
-  if (!mData[dept][staffName]) mData[dept][staffName] = Array(31).fill("");
+  const staffList = dept === 'opd' ? mData.opdStaff : mData.ipdStaff;
+  const staffName = staffList[idx];
+  if (!staffName) { isLocalEditing = false; return; }
+
+  const upperVal = String(elem.value || "").toUpperCase();
+  elem.value = upperVal;
+  if (!Array.isArray(mData[dept][staffName])) mData[dept][staffName] = Array(31).fill("");
   mData[dept][staffName][dayIdx] = upperVal;
+
+  // Duty edit karne par manual override clear karein taaki turant auto count ho
+  if (mData.manualTotals && mData.manualTotals[dept] && mData.manualTotals[dept][staffName]) {
+    delete mData.manualTotals[dept][staffName];
+  }
+
   elem.parentElement.className = parseDutyCode(upperVal).cls;
-  recomputeTotals();
+  recomputeTotals(getDaysInMonth(currentYear, currentMonth));
   markUnsavedAndDebounce();
   setTimeout(() => { isLocalEditing = false; }, 800);
 }
 
-function onManualTotalEdit(dept, staffName, field, rawVal) {
+function onManualTotalEdit(dept, idx, field, rawVal) {
   if (!isUnlocked || field === "gh") return;
   isLocalEditing = true;
   ensureMonthData(currentYear, currentMonth);
   const mData = getActiveHospitalData().monthlyDuties[getMonthKey(currentYear, currentMonth)];
-  if (!mData.manualTotals[dept][staffName]) mData.manualTotals[dept][staffName] = {};
+  const staffList = dept === 'opd' ? mData.opdStaff : mData.ipdStaff;
+  const staffName = staffList[idx];
+  if (!staffName) { isLocalEditing = false; return; }
 
-  const cleaned = rawVal.trim();
+  if (!mData.manualTotals[dept][staffName]) mData.manualTotals[dept][staffName] = {};
+  const cleaned = String(rawVal || "").trim();
   if (cleaned === "") {
     delete mData.manualTotals[dept][staffName][field];
+    if (Object.keys(mData.manualTotals[dept][staffName]).length === 0) {
+      delete mData.manualTotals[dept][staffName];
+    }
   } else {
     const num = parseFloat(cleaned);
     if (!Number.isNaN(num)) mData.manualTotals[dept][staffName][field] = num;
   }
-  recomputeTotals();
+
+  recomputeTotals(getDaysInMonth(currentYear, currentMonth));
   markUnsavedAndDebounce();
   setTimeout(() => { isLocalEditing = false; }, 800);
 }
@@ -1316,12 +1316,12 @@ function recomputeTotals(numDays) {
       }
       const ov = deptManual[staffName] || {};
       const values = {
-        duty: ov.duty !== undefined ? ov.duty : auto.duty,
+        duty: (typeof ov.duty === "number" && !Number.isNaN(ov.duty)) ? ov.duty : auto.duty,
         gh: auto.gh,
-        leave: ov.leave !== undefined ? ov.leave : auto.leave,
-        off: ov.off !== undefined ? ov.off : auto.off,
-        hl: ov.hl !== undefined ? ov.hl : auto.hl,
-        work: ov.work !== undefined ? ov.work : auto.work
+        leave: (typeof ov.leave === "number" && !Number.isNaN(ov.leave)) ? ov.leave : auto.leave,
+        off: (typeof ov.off === "number" && !Number.isNaN(ov.off)) ? ov.off : auto.off,
+        hl: (typeof ov.hl === "number" && !Number.isNaN(ov.hl)) ? ov.hl : auto.hl,
+        work: (typeof ov.work === "number" && !Number.isNaN(ov.work)) ? ov.work : auto.work
       };
 
       const dInput = document.getElementById(`${dept}_tot_duty_${idx}`);
@@ -1358,7 +1358,7 @@ function modifyStaffName(dept, idx, newName) {
     mData.manualTotals[dept][cleaned] = mData.manualTotals[dept][oldName];
     delete mData.manualTotals[dept][oldName];
   }
-  populateDepartmentDeleteDropdowns();
+  renderRosterView();
   markUnsavedAndDebounce();
   setTimeout(() => { isLocalEditing = false; }, 800);
 }
